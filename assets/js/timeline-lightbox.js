@@ -1,91 +1,152 @@
 /**
- * CC&A Corporativo Legal — Visor Zoom Puro de Tarjetas Históricas
- * Permite ampliar y leer con total claridad cada documento histórico:
- * - En computadora: Zoom suave al pasar el ratón (hover).
- * - En celular o al hacer clic: Abre la tarjeta en grande a pantalla completa
- *   (solo la tarjeta, limpia, nítida, sin textos ni paneles molestos).
- * - Tocar cualquier parte o presionar Esc para cerrar.
+ * CC&A Corporativo Legal — Visor "Saltado" de Tarjetas Históricas
+ * Permite leer perfectamente cada tarjeta y documento:
+ * - En computadora: Al pasar el ratón (hover) ¡ZAS! salta la imagen en grande.
+ *   Al quitar el ratón regresa a su lugar suavemente.
+ *   Al hacer clic se queda fijada en pantalla.
+ * - En celular: Al tocar con el dedo ("al tocar") ¡ZAS! salta la imagen
+ *   en pantalla completa bien ajustada para leerla con facilidad.
+ * - Tocar o hacer clic en cualquier parte cierra la imagen.
  */
 (function() {
   'use strict';
 
-  var zoomOverlay = null;
-  var zoomImg = null;
+  var overlay = null;
+  var overlayImg = null;
+  var closeTimer = null;
+  var hoverTimer = null;
+  var isLocked = false; // true si se abrió con clic o tap
 
-  function createZoomOverlay() {
-    if (zoomOverlay) return zoomOverlay;
+  function createOverlay() {
+    if (overlay) return overlay;
 
-    zoomOverlay = document.createElement('div');
-    zoomOverlay.id = 'ccaPureZoomOverlay';
-    zoomOverlay.className = 'cca-pure-zoom-overlay';
-    zoomOverlay.setAttribute('role', 'dialog');
-    zoomOverlay.setAttribute('aria-modal', 'true');
-    zoomOverlay.setAttribute('aria-label', 'Tarjeta ampliada');
+    overlay = document.createElement('div');
+    overlay.id = 'ccaPureZoomOverlay';
+    overlay.className = 'cca-pure-zoom-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Tarjeta histórica ampliada');
 
-    zoomOverlay.innerHTML =
+    overlay.innerHTML =
       '<div class="cca-pz-backdrop"></div>' +
       '<button type="button" class="cca-pz-close" aria-label="Cerrar">&times;</button>' +
       '<div class="cca-pz-container">' +
         '<img class="cca-pz-image" src="" alt="Tarjeta histórica CC&A" />' +
       '</div>' +
-      '<div class="cca-pz-hint"><i class="fas fa-times-circle"></i> Toca en cualquier parte para cerrar</div>';
+      '<div class="cca-pz-hint"><i class="fas fa-times-circle"></i> Toca o haz clic para cerrar</div>';
 
-    document.body.appendChild(zoomOverlay);
+    document.body.appendChild(overlay);
+    overlayImg = overlay.querySelector('.cca-pz-image');
 
-    zoomImg = zoomOverlay.querySelector('.cca-pz-image');
-
-    // Cerrar al tocar o hacer clic en cualquier parte del overlay
-    zoomOverlay.addEventListener('click', function(e) {
-      closeZoom();
+    // Cerrar al hacer clic en el fondo o en la imagen
+    overlay.addEventListener('click', function(e) {
+      closeOverlay(true);
     });
 
-    // Tecla Escape para cerrar
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && zoomOverlay.classList.contains('active')) {
-        closeZoom();
+    // En computadora: mantener abierto mientras el cursor esté sobre el overlay
+    overlay.addEventListener('mouseenter', function() {
+      if (!isLocked) {
+        clearTimeout(closeTimer);
       }
     });
 
-    return zoomOverlay;
+    overlay.addEventListener('mouseleave', function() {
+      if (!isLocked) {
+        closeOverlay(false);
+      }
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+        closeOverlay(true);
+      }
+    });
+
+    return overlay;
   }
 
-  function openZoom(imageSrc, altText) {
-    if (!imageSrc) return;
-    createZoomOverlay();
+  function openOverlay(src, alt, lock) {
+    if (!src) return;
+    createOverlay();
+    clearTimeout(closeTimer);
+    clearTimeout(hoverTimer);
 
-    zoomImg.src = imageSrc;
-    if (altText) zoomImg.alt = altText;
+    overlayImg.src = src;
+    if (alt) overlayImg.alt = alt;
 
-    zoomOverlay.classList.add('active');
+    // Detectar si la imagen es vertical (tall) o horizontal (wide) para el tamaño ideal
+    if (src.indexOf('1.svg') !== -1 || src.indexOf('4.svg') !== -1 || src.indexOf('Separador') !== -1) {
+      overlayImg.classList.add('tall-doc');
+      overlayImg.classList.remove('wide-card');
+    } else {
+      overlayImg.classList.add('wide-card');
+      overlayImg.classList.remove('tall-doc');
+    }
+
+    isLocked = !!lock;
+    overlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeZoom() {
-    if (!zoomOverlay) return;
-    zoomOverlay.classList.remove('active');
-    document.body.style.overflow = '';
+  function closeOverlay(immediate) {
+    if (!overlay) return;
+    clearTimeout(hoverTimer);
+    if (immediate) {
+      clearTimeout(closeTimer);
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      isLocked = false;
+    } else {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function() {
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+        isLocked = false;
+      }, 160);
+    }
   }
 
-  function bindCards() {
-    // 1. Tarjetas interactivas de la línea de tiempo (1999, 2006, 2018)
+  function setupElements() {
+    var isTouchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+
+    // 1. Tarjetas interactivas 1999, 2006, 2018
     var cards = document.querySelectorAll('.cca-tl-interactive-card');
     cards.forEach(function(card) {
       card.style.cursor = 'zoom-in';
 
-      // Clic en compu o toque con el dedo en celular: abre la tarjeta en grande
+      var getImg = function() {
+        return card.querySelector('img');
+      };
+
+      // EN COMPUTADORA: al pasar el ratón (hover) ¡ZAS! salta la imagen
+      if (!isTouchDevice) {
+        card.addEventListener('mouseenter', function() {
+          clearTimeout(closeTimer);
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function() {
+            var img = getImg();
+            if (img && card.matches(':hover')) {
+              openOverlay(img.currentSrc || img.src, img.alt, false);
+            }
+          }, 90);
+        });
+
+        card.addEventListener('mouseleave', function() {
+          clearTimeout(hoverTimer);
+          if (!isLocked) {
+            closeOverlay(false);
+          }
+        });
+      }
+
+      // AL TOCAR O HACER CLIC: abre y fija la imagen en grande
       card.addEventListener('click', function(e) {
         e.preventDefault();
-        var img = card.querySelector('img');
+        e.stopPropagation();
+        var img = getImg();
         if (img) {
-          openZoom(img.currentSrc || img.src, img.alt);
-        }
-      });
-
-      card.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          var img = card.querySelector('img');
-          if (img) openZoom(img.currentSrc || img.src, img.alt);
+          openOverlay(img.currentSrc || img.src, img.alt, true);
         }
       });
     });
@@ -95,32 +156,50 @@
     separadores.forEach(function(sep) {
       sep.style.cursor = 'zoom-in';
 
+      var getImg = function() {
+        return sep.querySelector('img');
+      };
+
+      if (!isTouchDevice) {
+        sep.addEventListener('mouseenter', function() {
+          clearTimeout(closeTimer);
+          clearTimeout(hoverTimer);
+          // Retardo de 240ms para disfrutar el abanico antes de saltar la imagen
+          hoverTimer = setTimeout(function() {
+            var img = getImg();
+            if (img && sep.matches(':hover')) {
+              openOverlay(img.currentSrc || img.src, img.alt, false);
+            }
+          }, 240);
+        });
+
+        sep.addEventListener('mouseleave', function() {
+          clearTimeout(hoverTimer);
+          if (!isLocked) {
+            closeOverlay(false);
+          }
+        });
+      }
+
       sep.addEventListener('click', function(e) {
         e.preventDefault();
-        var img = sep.querySelector('img');
+        e.stopPropagation();
+        var img = getImg();
         if (img) {
-          openZoom(img.currentSrc || img.src, img.alt);
-        }
-      });
-
-      sep.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          var img = sep.querySelector('img');
-          if (img) openZoom(img.currentSrc || img.src, img.alt);
+          openOverlay(img.currentSrc || img.src, img.alt, true);
         }
       });
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindCards);
+    document.addEventListener('DOMContentLoaded', setupElements);
   } else {
-    bindCards();
+    setupElements();
   }
 
   window.ccaZoomCard = {
-    open: openZoom,
-    close: closeZoom
+    open: openOverlay,
+    close: closeOverlay
   };
 })();
