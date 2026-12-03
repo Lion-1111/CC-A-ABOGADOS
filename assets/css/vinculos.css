@@ -335,8 +335,8 @@
 }
 
 .btn-cta-ws:hover {
-  background: #25D366;
-  border-color: #25D366;
+  background: #292929;
+  border-color: #292929;
   color: #fff !important;
 }
 
@@ -442,7 +442,8 @@ transform: translateY(0);
 }
 
 .btn-cta-wa {
-  background: #25D366;
+  background: #292929;
+  border: 1px solid rgba(212, 175, 55, 0.45);
   color: #ffffff !important;
   font-family: 'Lato', sans-serif;
   font-size: 0.82rem;

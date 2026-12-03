@@ -1,21 +1,42 @@
 /**
  * CC&A Corporativo Legal — Visor "Saltado" de Tarjetas Históricas
- * Permite leer perfectamente cada tarjeta y documento:
- * - En computadora: Al pasar el ratón (hover) ¡ZAS! salta la imagen en grande.
- *   Al quitar el ratón regresa a su lugar suavemente.
- *   Al hacer clic se queda fijada en pantalla.
- * - En celular: Al tocar con el dedo ("al tocar") ¡ZAS! salta la imagen
- *   en pantalla completa bien ajustada para leerla con facilidad.
- * - Tocar o hacer clic en cualquier parte cierra la imagen.
+ * - En computadora: Al pasar el ratón (hover) por la tarjeta se amplía con zoom.
+ *   Al salir de la tarjeta con el ratón se cierra automáticamente sin requerir clic.
+ *   Al hacer clic (o presionar Enter/Espacio) se fija en pantalla hasta cerrar.
+ * - En celular/tablet: Al tocar la tarjeta se fija en pantalla completa;
+ *   tocar en cualquier parte o en "×" la cierra.
  */
 (function() {
   'use strict';
 
   var overlay = null;
   var overlayImg = null;
+  var overlayHint = null;
   var closeTimer = null;
   var hoverTimer = null;
-  var isLocked = false; // true si se abrió con clic o tap
+  var isLocked = false; // true si se fijó con clic, tap o teclado
+  var activeTrigger = null;
+  var lastTouchTime = 0;
+  var lastPointerX = null;
+  var lastPointerY = null;
+  var globalGuardsBound = false;
+
+  function isMouseLikeEvent(e) {
+    if (e && typeof e.pointerType === 'string' && e.pointerType) {
+      return e.pointerType !== 'touch';
+    }
+    return (Date.now() - lastTouchTime) > 700;
+  }
+
+  function isActuallyHovered(el) {
+    return !!(el && el.matches && el.matches(':hover'));
+  }
+
+  function isPointerInsideRect(el, x, y) {
+    if (!el || x === null || y === null) return false;
+    var rect = el.getBoundingClientRect();
+    return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  }
 
   function createOverlay() {
     if (overlay) return overlay;
@@ -37,36 +58,76 @@
 
     document.body.appendChild(overlay);
     overlayImg = overlay.querySelector('.cca-pz-image');
+    overlayHint = overlay.querySelector('.cca-pz-hint');
 
-    // Cerrar al hacer clic en el fondo o en la imagen
-    overlay.addEventListener('click', function(e) {
-      closeOverlay(true);
-    });
-
-    // En computadora: mantener abierto mientras el cursor esté sobre el overlay
-    overlay.addEventListener('mouseenter', function() {
-      if (!isLocked) {
-        clearTimeout(closeTimer);
-      }
-    });
-
-    overlay.addEventListener('mouseleave', function() {
-      if (!isLocked) {
-        closeOverlay(false);
-      }
-    });
-
-    // Cerrar con Escape
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && overlay.classList.contains('active')) {
+    // En modo fijado (clic/tap), hacer clic en cualquier parte cierra el visor
+    overlay.addEventListener('click', function() {
+      if (isLocked || overlay.classList.contains('active')) {
         closeOverlay(true);
       }
     });
 
+    bindGlobalGuards();
+
     return overlay;
   }
 
-  function openOverlay(src, alt, lock) {
+  function bindGlobalGuards() {
+    if (globalGuardsBound) return;
+    globalGuardsBound = true;
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('active')) {
+        closeOverlay(true);
+      }
+    });
+
+    // Red de seguridad: si el puntero ya no está sobre la tarjeta activa, cerrar
+    var moveEvent = window.PointerEvent ? 'pointermove' : 'mousemove';
+    document.addEventListener(moveEvent, function(e) {
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      if (!overlay || isLocked || !overlay.classList.contains('active')) return;
+      if (e.pointerType === 'touch') return;
+
+      if (activeTrigger && !activeTrigger.contains(e.target)) {
+        var siblingCard = e.target && e.target.closest
+          ? e.target.closest('.cca-tl-interactive-card, .cca-separador-item')
+          : null;
+        if (!siblingCard) {
+          closeOverlay(false);
+        }
+      }
+    }, { passive: true });
+
+    // Si el usuario hace scroll y la tarjeta sale de debajo del cursor, cerrar de inmediato
+    window.addEventListener('scroll', function() {
+      if (!overlay || isLocked || !overlay.classList.contains('active')) return;
+      if (!activeTrigger) {
+        closeOverlay(true);
+        return;
+      }
+      if (!isActuallyHovered(activeTrigger) && !isPointerInsideRect(activeTrigger, lastPointerX, lastPointerY)) {
+        closeOverlay(true);
+      }
+    }, { passive: true });
+
+    // Si el cursor sale de la ventana o pierde foco, cerrar vista previa hover
+    document.documentElement.addEventListener('mouseleave', function() {
+      if (overlay && !isLocked && overlay.classList.contains('active')) {
+        closeOverlay(true);
+      }
+    });
+
+    window.addEventListener('blur', function() {
+      if (overlay && !isLocked && overlay.classList.contains('active')) {
+        closeOverlay(true);
+      }
+    });
+  }
+
+  function openOverlay(src, alt, lock, triggerEl) {
     if (!src) return;
     createOverlay();
     clearTimeout(closeTimer);
@@ -85,110 +146,119 @@
     }
 
     isLocked = !!lock;
+    activeTrigger = triggerEl || null;
+
+    if (isLocked) {
+      overlay.classList.remove('is-hover-preview');
+      overlay.setAttribute('aria-modal', 'true');
+      if (overlayHint) {
+        overlayHint.innerHTML = '<i class="fas fa-times-circle"></i> Toca o haz clic para cerrar';
+      }
+      document.body.style.overflow = 'hidden';
+    } else {
+      overlay.classList.add('is-hover-preview');
+      overlay.setAttribute('aria-modal', 'false');
+      if (overlayHint) {
+        overlayHint.innerHTML = '<i class="fas fa-mouse-pointer"></i> Sal de la tarjeta para cerrar &bull; Clic para fijar';
+      }
+      document.body.style.overflow = '';
+    }
+
     overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
   }
 
   function closeOverlay(immediate) {
     if (!overlay) return;
     clearTimeout(hoverTimer);
-    if (immediate) {
-      clearTimeout(closeTimer);
+    clearTimeout(closeTimer);
+
+    var finalizeClose = function() {
+      if (!overlay) return;
       overlay.classList.remove('active');
+      overlay.classList.remove('is-hover-preview');
       document.body.style.overflow = '';
       isLocked = false;
+      activeTrigger = null;
+    };
+
+    if (immediate) {
+      finalizeClose();
     } else {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(function() {
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-        isLocked = false;
-      }, 160);
+      closeTimer = setTimeout(finalizeClose, 75);
     }
   }
 
+  function bindInteractiveElement(el, hoverDelayMs) {
+    el.style.cursor = 'zoom-in';
+
+    var getImg = function() {
+      return el.querySelector('img');
+    };
+
+    var enterEvt = window.PointerEvent ? 'pointerenter' : 'mouseenter';
+    var leaveEvt = window.PointerEvent ? 'pointerleave' : 'mouseleave';
+
+    el.addEventListener(enterEvt, function(e) {
+      if (!isMouseLikeEvent(e) || isLocked) return;
+      clearTimeout(closeTimer);
+      clearTimeout(hoverTimer);
+
+      var switchingCards = !!(overlay && overlay.classList.contains('active') && !isLocked);
+      var delay = switchingCards ? 40 : hoverDelayMs;
+
+      hoverTimer = setTimeout(function() {
+        var img = getImg();
+        if (img && !isLocked && (isActuallyHovered(el) || isPointerInsideRect(el, lastPointerX, lastPointerY))) {
+          openOverlay(img.currentSrc || img.src, img.alt, false, el);
+        }
+      }, delay);
+    });
+
+    el.addEventListener(leaveEvt, function(e) {
+      if (!isMouseLikeEvent(e)) return;
+      clearTimeout(hoverTimer);
+      if (!isLocked && (!activeTrigger || activeTrigger === el)) {
+        closeOverlay(false);
+      }
+    });
+
+    // Al tocar o hacer clic: fija la imagen ampliada en pantalla
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var img = getImg();
+      if (img) {
+        openOverlay(img.currentSrc || img.src, img.alt, true, el);
+      }
+    });
+
+    // Accesibilidad por teclado (Enter / Espacio)
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        var img = getImg();
+        if (img) {
+          openOverlay(img.currentSrc || img.src, img.alt, true, el);
+        }
+      }
+    });
+  }
+
   function setupElements() {
-    var isTouchDevice = ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    document.addEventListener('touchstart', function() {
+      lastTouchTime = Date.now();
+    }, { passive: true });
 
     // 1. Tarjetas interactivas 1999, 2006, 2018
     var cards = document.querySelectorAll('.cca-tl-interactive-card');
     cards.forEach(function(card) {
-      card.style.cursor = 'zoom-in';
-
-      var getImg = function() {
-        return card.querySelector('img');
-      };
-
-      // EN COMPUTADORA: al pasar el ratón (hover) ¡ZAS! salta la imagen
-      if (!isTouchDevice) {
-        card.addEventListener('mouseenter', function() {
-          clearTimeout(closeTimer);
-          clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(function() {
-            var img = getImg();
-            if (img && card.matches(':hover')) {
-              openOverlay(img.currentSrc || img.src, img.alt, false);
-            }
-          }, 90);
-        });
-
-        card.addEventListener('mouseleave', function() {
-          clearTimeout(hoverTimer);
-          if (!isLocked) {
-            closeOverlay(false);
-          }
-        });
-      }
-
-      // AL TOCAR O HACER CLIC: abre y fija la imagen en grande
-      card.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var img = getImg();
-        if (img) {
-          openOverlay(img.currentSrc || img.src, img.alt, true);
-        }
-      });
+      bindInteractiveElement(card, 85);
     });
 
     // 2. Separadores 2022+ (Estudiando, Creando, Pensando)
     var separadores = document.querySelectorAll('.cca-separador-item');
     separadores.forEach(function(sep) {
-      sep.style.cursor = 'zoom-in';
-
-      var getImg = function() {
-        return sep.querySelector('img');
-      };
-
-      if (!isTouchDevice) {
-        sep.addEventListener('mouseenter', function() {
-          clearTimeout(closeTimer);
-          clearTimeout(hoverTimer);
-          // Retardo de 240ms para disfrutar el abanico antes de saltar la imagen
-          hoverTimer = setTimeout(function() {
-            var img = getImg();
-            if (img && sep.matches(':hover')) {
-              openOverlay(img.currentSrc || img.src, img.alt, false);
-            }
-          }, 240);
-        });
-
-        sep.addEventListener('mouseleave', function() {
-          clearTimeout(hoverTimer);
-          if (!isLocked) {
-            closeOverlay(false);
-          }
-        });
-      }
-
-      sep.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var img = getImg();
-        if (img) {
-          openOverlay(img.currentSrc || img.src, img.alt, true);
-        }
-      });
+      bindInteractiveElement(sep, 140);
     });
   }
 
