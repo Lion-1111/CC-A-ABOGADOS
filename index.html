@@ -439,65 +439,131 @@
 
     <!-- Navbar -->
 
-    <section class="aparece"
-        style="background-color: #e9e9e9 !important; padding-top: 15vh !important; padding-bottom: 0 !important;">
+    <section class="cca-hero-section aparece" aria-label="Galería principal CC&A Abogados">
 
-        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+        <div id="ccaHeroCarousel" class="cca-hero-carousel" role="region" aria-roledescription="carrusel" aria-label="Presentación CC&A Abogados" tabindex="0">
 
-            <ol class="carousel-indicators">
-                <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active">.</li>
-                <li data-target="#carouselExampleIndicators" data-slide-to="1">.</li>
-                <li data-target="#carouselExampleIndicators" data-slide-to="2">.</li>
-                <li data-target="#carouselExampleIndicators" data-slide-to="3">.</li>
-                <li data-target="#carouselExampleIndicators" data-slide-to="4">.</li>
-            </ol>
-
-            <div class="carousel-inner">
-
-                <!-- <div class="carousel-item ">
-
-                    <img class="d-block w-100" src="./assets/img/carrousel/full/1.png" alt="First slide">
-
-                </div> -->
-
+            <div class="cca-hero-slides">
                 <!-- CARRUSEL: Fotos reales de la Dra. Constantino y eventos CC&A -->
-                <div class="carousel-item active">
-                    <!-- Dra. Constantino — foto principal 1 -->
-                    <img class="d-block w-100" src="./assets/img/fotoprincipal.jpeg"
+                <div class="cca-hero-slide is-active" aria-hidden="false">
+                    <img src="./assets/img/fotoprincipal.jpeg"
                         alt="Dra. Miriam Karina Constantino Castro — Socia Fundadora CC&A Abogados"
-                        style="aspect-ratio: 4/3; object-fit: cover; object-position: center top;">
+                        style="object-position: center 22%;" />
                 </div>
 
-                <div class="carousel-item">
-                    <!-- Dra. Constantino — foto principal 2 -->
-                    <img class="d-block w-100" src="./assets/img/fotoprincipal2.jpeg"
+                <div class="cca-hero-slide" aria-hidden="true">
+                    <img src="./assets/img/fotoprincipal2.jpeg"
                         alt="Dra. Miriam Karina Constantino Castro — Socia Fundadora CC&A Abogados"
-                        style="aspect-ratio: 4/3; object-fit: cover; object-position: center top;">
+                        style="object-position: center 54%;" />
                 </div>
 
-                <div class="carousel-item">
-                    <!-- Galardón CONCAEM 2026 -->
-                    <img class="d-block w-100" src="./assets/img/galardon-concaem-2026-nva.jpg"
+                <div class="cca-hero-slide is-contain-mobile" aria-hidden="true">
+                    <img class="cca-hero-backdrop" src="./assets/img/galardon-concaem-2026-nva.jpg" alt="" aria-hidden="true" />
+                    <img class="cca-hero-fg" src="./assets/img/galardon-concaem-2026-nva.jpg"
                         alt="Galardón Empresarial CONCAEM 2026 — Liderazgo en Servicios Empresariales"
-                        style="aspect-ratio: 4/3; object-fit: cover; object-position: center top;">
+                        style="object-position: center center;" />
                 </div>
 
-                <div class="carousel-item">
-                    <!-- Foto grupal Impacto y Liderazgo Global —  CILA Mujeres -->
-                    <img class="d-block w-100" src="./assets/img/impacto-global.jpg"
+                <div class="cca-hero-slide" aria-hidden="true">
+                    <img src="./assets/img/impacto-global.jpg"
                         alt="Impacto y Liderazgo Global — CILA Mujeres, 18 países de Latinoamérica"
-                        style="aspect-ratio: 4/3; object-fit: cover; object-position: center top;">
+                        style="object-position: center 56%;" />
                 </div>
 
-                <div class="carousel-item">
-                    <!-- Dra. Constantino en atril -->
-                    <img class="d-block w-100" src="./assets/img/dra-atril.jpg"
+                <div class="cca-hero-slide" aria-hidden="true">
+                    <img src="./assets/img/dra-atril.jpg"
                         alt="Dra. Miriam Karina Constantino Castro — Conferencia de liderazgo"
-                        style="aspect-ratio: 4/3; object-fit: cover; object-position: center top;">
+                        style="object-position: center 42%;" />
+                </div>
+            </div>
+
+            <!-- Capas de transición arquitectónica (estilo Hoteles Único) -->
+            <div class="cca-hero-shutter" aria-hidden="true"></div>
+            <div class="cca-hero-frame-pulse" aria-hidden="true"></div>
+
+            <!-- Capa tipográfica editorial siempre nítida encima de las cortinas -->
+            <div class="cca-hero-caption-stage">
+                <div class="cca-hero-caption is-active" data-hero-caption="0" aria-hidden="false">
+                    <span class="cca-hero-kicker">CC&amp;A Abogados</span>
+                    <h1 class="cca-hero-title">
+                        <span class="cca-hero-line"><span>Constantino Castro</span></span>
+                        <span class="cca-hero-line"><span><em>&amp; Asociados</em></span></span>
+                    </h1>
+                    <p class="cca-hero-sub">Socia Fundadora · 27 Años de Trayectoria</p>
+                    <div class="cca-hero-actions">
+                        <a href="servicios.html" class="cca-hero-btn-primary">Servicios</a>
+                        <a href="#trayectoria" class="cca-hero-btn-outline">Nuestra Historia</a>
+                    </div>
                 </div>
 
+                <div class="cca-hero-caption" data-hero-caption="1" aria-hidden="true">
+                    <span class="cca-hero-kicker">CC&amp;A Abogados</span>
+                    <h2 class="cca-hero-title">
+                        <span class="cca-hero-line"><span>Asesoría Jurídica</span></span>
+                        <span class="cca-hero-line"><span><em>Estratégica</em></span></span>
+                    </h2>
+                    <p class="cca-hero-sub">Convicción por Servir · Vive como Piensas</p>
+                    <div class="cca-hero-actions">
+                        <a href="servicios.html" class="cca-hero-btn-primary">Servicios</a>
+                        <a href="#trayectoria" class="cca-hero-btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
 
+                <div class="cca-hero-caption" data-hero-caption="2" aria-hidden="true">
+                    <span class="cca-hero-kicker">Reconocimiento</span>
+                    <h2 class="cca-hero-title">
+                        <span class="cca-hero-line"><span>Galardón Empresarial</span></span>
+                        <span class="cca-hero-line"><span><em>CONCAEM 2026</em></span></span>
+                    </h2>
+                    <p class="cca-hero-sub">Liderazgo en Servicios Empresariales</p>
+                    <div class="cca-hero-actions">
+                        <a href="servicios.html" class="cca-hero-btn-primary">Servicios</a>
+                        <a href="#trayectoria" class="cca-hero-btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
 
+                <div class="cca-hero-caption" data-hero-caption="3" aria-hidden="true">
+                    <span class="cca-hero-kicker">Presencia Internacional</span>
+                    <h2 class="cca-hero-title">
+                        <span class="cca-hero-line"><span>Impacto y Liderazgo</span></span>
+                        <span class="cca-hero-line"><span><em>Global</em></span></span>
+                    </h2>
+                    <p class="cca-hero-sub">CILA Mujeres · 18 países de Latinoamérica</p>
+                    <div class="cca-hero-actions">
+                        <a href="servicios.html" class="cca-hero-btn-primary">Servicios</a>
+                        <a href="#trayectoria" class="cca-hero-btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
+
+                <div class="cca-hero-caption" data-hero-caption="4" aria-hidden="true">
+                    <span class="cca-hero-kicker">Excelencia Jurídica</span>
+                    <h2 class="cca-hero-title">
+                        <span class="cca-hero-line"><span>Visión Global,</span></span>
+                        <span class="cca-hero-line"><span><em>Trato Cercano</em></span></span>
+                    </h2>
+                    <p class="cca-hero-sub">Conferencias y Proyección Empresarial</p>
+                    <div class="cca-hero-actions">
+                        <a href="servicios.html" class="cca-hero-btn-primary">Servicios</a>
+                        <a href="#trayectoria" class="cca-hero-btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flechas minimalistas -->
+            <button type="button" class="cca-hero-arrow is-prev" data-hero-prev aria-label="Imagen anterior">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="cca-hero-arrow is-next" data-hero-next aria-label="Imagen siguiente">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+
+            <!-- Indicadores circulares -->
+            <div class="cca-hero-dots" role="tablist" aria-label="Seleccionar imagen">
+                <button type="button" class="cca-hero-dot is-active" data-hero-dot="0" role="tab" aria-selected="true" aria-label="Ver imagen 1"></button>
+                <button type="button" class="cca-hero-dot" data-hero-dot="1" role="tab" aria-selected="false" aria-label="Ver imagen 2"></button>
+                <button type="button" class="cca-hero-dot" data-hero-dot="2" role="tab" aria-selected="false" aria-label="Ver imagen 3"></button>
+                <button type="button" class="cca-hero-dot" data-hero-dot="3" role="tab" aria-selected="false" aria-label="Ver imagen 4"></button>
+                <button type="button" class="cca-hero-dot" data-hero-dot="4" role="tab" aria-selected="false" aria-label="Ver imagen 5"></button>
             </div>
 
         </div>
@@ -610,40 +676,96 @@ https://twitter.com/marco_bf
 
         <style>
             .logos-marquee-track {
+                position: relative;
                 overflow: hidden;
                 width: 100%;
-                background: #f7f7f5;
-                border-top: 1px solid #e1e1dc;
-                border-bottom: 1px solid #e1e1dc;
-                padding: 0.2rem 0;
+                background: #ffffff;
+                border-top: 1px solid rgba(201, 161, 55, 0.22);
+                border-bottom: 1px solid rgba(24, 24, 27, 0.07);
+                padding: 0.65rem 0;
+            }
+
+            .logos-marquee-track::before,
+            .logos-marquee-track::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: clamp(28px, 7vw, 96px);
+                z-index: 2;
+                pointer-events: none;
+            }
+
+            .logos-marquee-track::before {
+                left: 0;
+                background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+            }
+
+            .logos-marquee-track::after {
+                right: 0;
+                background: linear-gradient(270deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
             }
 
             .logos-marquee-inner {
                 display: flex;
                 align-items: center;
-                gap: 3rem;
+                gap: clamp(2.4rem, 5vw, 4rem);
                 width: max-content;
-                animation: marquee-scroll 18s linear infinite;
+                animation: marquee-scroll 24s linear infinite;
+            }
+
+            .logos-marquee-inner a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                text-decoration: none;
             }
 
             .logos-marquee-inner img {
-                height: 75px !important;
+                height: 62px !important;
                 width: auto !important;
-                max-width: 150px !important;
+                max-width: 138px !important;
                 object-fit: contain;
+                mix-blend-mode: multiply;
                 filter: grayscale(1);
-                opacity: 0.7;
-                transition: all 0.3s ease;
+                opacity: 0.68;
+                transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
                 flex-shrink: 0;
+            }
+
+            /* Elimina el fondo grisáceo de CILA y el borde de 1px de BNA sobre blanco puro */
+            .logos-marquee-inner img[src*="cila.png"] {
+                filter: brightness(1.06) contrast(1.08) grayscale(1);
+            }
+
+            .logos-marquee-inner img[src*="bna.png"] {
+                clip-path: inset(2% 1.5% 1.2% 1.5%);
             }
 
             .logos-marquee-inner img:hover {
                 filter: grayscale(0);
                 opacity: 1;
+                transform: translateY(-1px);
+            }
+
+            .logos-marquee-inner img[src*="cila.png"]:hover {
+                filter: brightness(1.06) contrast(1.08) grayscale(0);
             }
 
             .logos-marquee-track:hover .logos-marquee-inner {
                 animation-play-state: paused;
+            }
+
+            @media (max-width: 767px) {
+                .logos-marquee-track {
+                    padding: 0.5rem 0;
+                }
+
+                .logos-marquee-inner img {
+                    height: 48px !important;
+                    max-width: 108px !important;
+                }
             }
 
             @keyframes marquee-scroll {
@@ -660,58 +782,127 @@ https://twitter.com/marco_bf
         <div class="logos-marquee-track">
             <!-- Set duplicado para loop infinito -->
             <div class="logos-marquee-inner">
-                <img src="./assets/img/afiliaciones/ampi-mexico.png" alt="AMPI México">
-                <img src="./assets/img/afiliaciones/cila.png" alt="CILA">
-                <img src="./assets/img/afiliaciones/bna.png" alt="BNA">
-                <img src="./assets/img/afiliaciones/asive.png" alt="ASIVE">
-                <img src="./assets/img/afiliaciones/omca.png" alt="OMCA">
+                <a href="afiliaciones.html" aria-label="Ver afiliación AMPI México"><img src="./assets/img/afiliaciones/ampi-mexico.png" alt="AMPI México"></a>
+                <a href="afiliaciones.html" aria-label="Ver afiliación CILA"><img src="./assets/img/afiliaciones/cila.png" alt="CILA"></a>
+                <a href="afiliaciones.html" aria-label="Ver afiliación BNA"><img src="./assets/img/afiliaciones/bna.png" alt="BNA"></a>
+                <a href="afiliaciones.html" aria-label="Ver afiliación ASIVE"><img src="./assets/img/afiliaciones/asive.png" alt="ASIVE"></a>
+                <a href="afiliaciones.html" aria-label="Ver afiliación OMCA"><img src="./assets/img/afiliaciones/omca.png" alt="OMCA"></a>
+                <a href="afiliaciones.html" aria-label="Ver Claustro Doctoral Honoris Causa"><img src="./assets/img/afiliaciones/claustro-doctoral-honoris-causa.png" alt="Claustro Doctoral Honoris Causa"></a>
+                <a href="afiliaciones.html" aria-label="Ver UNICEF"><img src="./assets/img/afiliaciones/unicef.png" alt="UNICEF"></a>
                 <!-- duplicado para seamless loop -->
-                <img src="./assets/img/afiliaciones/ampi-mexico.png" alt="AMPI México">
-                <img src="./assets/img/afiliaciones/cila.png" alt="CILA">
-                <img src="./assets/img/afiliaciones/bna.png" alt="BNA">
-                <img src="./assets/img/afiliaciones/asive.png" alt="ASIVE">
-                <img src="./assets/img/afiliaciones/omca.png" alt="OMCA">
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/ampi-mexico.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/cila.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/bna.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/asive.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/omca.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/claustro-doctoral-honoris-causa.png" alt=""></a>
+                <a href="afiliaciones.html" aria-hidden="true" tabindex="-1"><img src="./assets/img/afiliaciones/unicef.png" alt=""></a>
             </div>
         </div>
     </section>
 
-    <section class="pt-1 pb-5 aparece" id="cards">
+    <section class="pt-1 pb-0 aparece" id="cards">
 
         <style>
             .trust-headline {
                 font-family: Cinzel, serif;
-                font-weight: 900;
-                font-size: clamp(28px, 5vw, 52px);
-                color: #292929;
-                line-height: 1.15;
+                font-weight: 400;
+                font-size: clamp(18px, 3vw, 34px);
+                color: #1f1f22;
+                line-height: 1.48;
+                letter-spacing: 0.12em;
                 text-align: center;
-                margin-bottom: 10px;
+                max-width: 860px;
+                margin: 34px auto 12px auto;
+                padding: 0 22px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                column-gap: 0.38em;
+                row-gap: 0.15em;
                 opacity: 0;
-                transform: translateY(30px);
-                transition: opacity 0.7s ease, transform 0.7s ease;
+                transform: translateY(16px);
+                transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 1s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .trust-headline .trust-pair {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.38em;
+                white-space: nowrap;
+            }
+
+            .trust-headline em {
+                font-style: normal;
+                font-weight: 400;
+                color: inherit;
+            }
+
+            .trust-headline .trust-sep {
+                color: #c9a137;
+                opacity: 0.85;
+                font-style: normal;
+                font-weight: 400;
+            }
+
+            .trust-headline::before {
+                content: "";
+                display: block;
+                flex: 0 0 44px;
+                width: 44px;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #c9a137, transparent);
+                margin: 0 calc(50% - 22px) 18px;
+                transform: scaleX(0);
+                transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
             }
 
             .trust-sub {
                 font-family: Lato, sans-serif;
-                font-size: clamp(14px, 2vw, 18px);
-                color: #555;
+                font-weight: 300;
+                font-size: clamp(13px, 1.25vw, 15.5px);
+                color: #5c5c62;
                 text-align: center;
-                max-width: 560px;
-                margin: 0 auto 15px auto;
-                line-height: 1.6;
+                max-width: 500px;
+                margin: 0 auto 28px auto;
+                padding: 0 26px;
+                line-height: 1.72;
+                letter-spacing: 0.02em;
                 opacity: 0;
-                transform: translateY(20px);
-                transition: opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s;
+                transform: translateY(14px);
+                transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
             }
 
-            .trust-headline.visible,
+            .trust-headline.visible {
+                opacity: 1;
+                transform: translateY(0);
+                letter-spacing: 0.09em;
+            }
+
+            .trust-headline.visible::before {
+                transform: scaleX(1);
+            }
+
             .trust-sub.visible {
                 opacity: 1;
                 transform: translateY(0);
             }
+
+            @media (max-width: 767px) {
+                .trust-headline {
+                    font-size: clamp(16px, 4.4vw, 22px);
+                    margin-top: 26px;
+                    margin-bottom: 10px;
+                }
+
+                .trust-headline .trust-sep.is-mobile-hide {
+                    display: none;
+                }
+            }
         </style>
 
-        <p class="trust-headline" id="trustTitle">Experiencia. Compromiso. Resultados.</p>
+        <p class="trust-headline" id="trustTitle"><span class="trust-pair">Experiencia <span class="trust-sep">&middot;</span></span> <span class="trust-pair">Compromiso <span class="trust-sep is-mobile-hide">&middot;</span></span> <span class="trust-pair">Resultados</span></p>
         <p class="trust-sub" id="trustSub">Una firma con visión global, respaldada por casos de éxito y por la confianza de quienes nos recomiendan.</p>
 
         <script>
@@ -1003,229 +1194,524 @@ https://twitter.com/marco_bf
         </script>
 
         <!-- ═══════════════════════════════════════════════════════
-             LÍNEA DEL TIEMPO — Vertical moderna con progreso animado
+             LÍNEA DEL TIEMPO — Animación horizontal fija con scroll
         ═══════════════════════════════════════════════════════ -->
-        <section class="cca-modern-timeline-section" id="trayectoria">
-            <div class="cca-mt-header">
-                <p class="cca-mt-label">
-                    <span class="blur-word" style="transition-delay: 0.05s;">27</span>
-                    <span class="blur-word" style="transition-delay: 0.12s;">Años</span>
-                    <span class="blur-word" style="transition-delay: 0.18s;">de</span>
-                    <span class="blur-word" style="transition-delay: 0.24s;">Trayectoria</span>
-                </p>
-                <h2 class="cca-mt-title">
-                    <span class="blur-word" style="transition-delay: 0.32s;">Nuestra</span>
-                    <span class="blur-word" style="transition-delay: 0.40s;">Historia</span>
-                </h2>
-                <p class="cca-mt-subtitle">
-                    <span class="blur-word" style="transition-delay: 0.48s;">De</span>
-                    <span class="blur-word" style="transition-delay: 0.53s;">un</span>
-                    <span class="blur-word" style="transition-delay: 0.58s;">sueño</span>
-                    <span class="blur-word" style="transition-delay: 0.63s;">fundacional</span>
-                    <span class="blur-word" style="transition-delay: 0.68s;">en</span>
-                    <span class="blur-word" style="transition-delay: 0.73s;">1999</span>
-                    <span class="blur-word" style="transition-delay: 0.78s;">a</span>
-                    <span class="blur-word" style="transition-delay: 0.83s;">una</span>
-                    <span class="blur-word" style="transition-delay: 0.88s;">firma</span>
-                    <span class="blur-word" style="transition-delay: 0.93s;">con</span>
-                    <span class="blur-word" style="transition-delay: 0.98s;">presencia</span>
-                    <span class="blur-word" style="transition-delay: 1.03s;">internacional.</span>
-                </p>
-            </div>
+        <section class="cca-hx-section" id="trayectoria" aria-label="Línea del tiempo de hitos históricos de CC&A Abogados">
+            <div class="cca-hx-sticky">
+                <div class="cca-hx-track">
+                    <div class="cca-hx-canvas">
+                        <div class="cca-hx-rail" aria-hidden="true">
+                            <span class="cca-hx-rail-dot-start"></span>
+                            <span class="cca-hx-rail-base"></span>
+                            <span class="cca-hx-rail-fill"></span>
+                            <span class="cca-hx-rail-dot-end"></span>
+                        </div>
 
-            <div class="cca-mt-track" role="list" aria-label="Línea del tiempo de hitos históricos de CC&A Abogados">
-                <div class="cca-mt-base-line" aria-hidden="true"></div>
-                <div class="cca-mt-progress-line" aria-hidden="true"></div>
-
-                <div class="cca-mt-list">
-                    <!-- 1999 -->
-                    <article class="cca-mt-item" data-status="completed" role="listitem" aria-label="Hito 1: Inicia el sueño (1999)">
-                        <div class="cca-mt-row">
-                            <div class="cca-mt-node-wrap">
-                                <div class="cca-mt-node" role="img" aria-label="Icono de fundación 1999">
-                                    <i class="fas fa-landmark" aria-hidden="true"></i>
-                                </div>
+                        <!-- Encabezado original -->
+                        <div class="cca-hx-intro">
+                            <div class="cca-hx-intro-top">
+                                <p class="cca-mt-label">
+                                    <span class="blur-word" style="transition-delay: 0.05s;">27</span>
+                                    <span class="blur-word" style="transition-delay: 0.12s;">Años</span>
+                                    <span class="blur-word" style="transition-delay: 0.18s;">de</span>
+                                    <span class="blur-word" style="transition-delay: 0.24s;">Trayectoria</span>
+                                </p>
+                                <h2 class="cca-mt-title">
+                                    <span class="blur-word" style="transition-delay: 0.32s;">Nuestra</span>
+                                    <span class="blur-word" style="transition-delay: 0.40s;">Historia</span>
+                                </h2>
                             </div>
-                            <div class="cca-mt-card-col">
-                                <div class="cca-mt-card">
-                                    <div class="cca-mt-card-header">
-                                        <div class="cca-mt-year-row">
-                                            <time class="cca-mt-year" datetime="1999" data-counter-number data-start="1990" data-value="1999" data-duration="1100" data-grouping="false">1999</time>
-                                            <span class="cca-mt-year-line" aria-hidden="true"></span>
-                                            <span class="cca-mt-badge is-completed" aria-label="Estado: Completado">
-                                                <span class="cca-mt-badge-dot" aria-hidden="true"></span> Completado
-                                            </span>
-                                        </div>
-                                        <div class="cca-mt-card-heading">
-                                            <span class="cca-mt-category">Fundación</span>
-                                            <h3 class="cca-mt-card-title">Inicia el sueño</h3>
-                                        </div>
-                                    </div>
-                                    <p class="cca-mt-desc">Nace el Bufete Jurídico Constantino Castro y Asociados con la visión de ofrecer un servicio legal cercano, ético y comprometido.</p>
-                                    <div class="cca-mt-media">
-                                        <div class="cca-tl-media-wrapper">
-                                            <div class="cca-tl-interactive-card" data-milestone="0" tabindex="0" role="button" aria-label="1999 — Inicia el sueño: Bufete Jurídico. Clic para ampliar">
-                                                <img src="./assets/img/2.svg" alt="1999 — Inicia el sueño: Bufete Jurídico Constantino Castro y Asociados" class="cca-tl-img-main" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="cca-hx-intro-bottom">
+                                <p class="cca-mt-subtitle">
+                                    <span class="blur-word" style="transition-delay: 0.48s;">De</span>
+                                    <span class="blur-word" style="transition-delay: 0.53s;">un</span>
+                                    <span class="blur-word" style="transition-delay: 0.58s;">sueño</span>
+                                    <span class="blur-word" style="transition-delay: 0.63s;">fundacional</span>
+                                    <span class="blur-word" style="transition-delay: 0.68s;">en</span>
+                                    <span class="blur-word" style="transition-delay: 0.73s;">1999</span>
+                                    <span class="blur-word" style="transition-delay: 0.78s;">a</span>
+                                    <span class="blur-word" style="transition-delay: 0.83s;">una</span>
+                                    <span class="blur-word" style="transition-delay: 0.88s;">firma</span>
+                                    <span class="blur-word" style="transition-delay: 0.93s;">con</span>
+                                    <span class="blur-word" style="transition-delay: 0.98s;">presencia</span>
+                                    <span class="blur-word" style="transition-delay: 1.03s;">internacional.</span>
+                                </p>
                             </div>
                         </div>
-                    </article>
 
-                    <!-- 2006 -->
-                    <article class="cca-mt-item" data-status="completed" role="listitem" aria-label="Hito 2: Estamos creando (2006)">
-                        <div class="cca-mt-row">
-                            <div class="cca-mt-node-wrap">
-                                <div class="cca-mt-node" role="img" aria-label="Icono de consolidación 2006">
-                                    <i class="fas fa-balance-scale" aria-hidden="true"></i>
-                                </div>
+                        <!-- 1999 -->
+                        <article class="cca-hx-milestone is-top" data-year="1999" data-status="completed" role="listitem" aria-label="Hito 1: Inicia el sueño (1999)">
+                            <div class="cca-hx-stem-wrap" aria-hidden="true">
+                                <span class="cca-hx-dot"></span>
+                                <span class="cca-hx-stem"></span>
                             </div>
-                            <div class="cca-mt-card-col">
-                                <div class="cca-mt-card">
-                                    <div class="cca-mt-card-header">
-                                        <div class="cca-mt-year-row">
-                                            <time class="cca-mt-year" datetime="2006" data-counter-number data-start="1999" data-value="2006" data-duration="1150" data-grouping="false">2006</time>
-                                            <span class="cca-mt-year-line" aria-hidden="true"></span>
-                                            <span class="cca-mt-badge is-completed" aria-label="Estado: Completado">
-                                                <span class="cca-mt-badge-dot" aria-hidden="true"></span> Completado
-                                            </span>
+                            <div class="cca-hx-content">
+                                <div class="cca-mt-card-header">
+                                    <div class="cca-mt-year-row">
+                                        <span class="cca-hx-reveal"><time class="cca-hx-reveal-inner cca-mt-year" datetime="1999" data-counter-number data-start="1990" data-value="1999" data-duration="1100" data-grouping="false">1999</time></span>
+                                        <span class="cca-mt-year-line" aria-hidden="true"></span>
+                                    </div>
+                                    <div class="cca-mt-heading-row">
+                                        <div class="cca-mt-node" role="img" aria-label="Icono de fundación 1999">
+                                            <i class="fas fa-landmark" aria-hidden="true"></i>
                                         </div>
                                         <div class="cca-mt-card-heading">
-                                            <span class="cca-mt-category">Consolidación</span>
-                                            <h3 class="cca-mt-card-title">Estamos creando</h3>
+                                            <span class="cca-hx-reveal"><span class="cca-hx-reveal-inner cca-mt-category">Fundación</span></span>
+                                            <h3 class="cca-mt-card-title"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Inicia el sueño</span></span></h3>
                                         </div>
                                     </div>
-                                    <p class="cca-mt-desc">Consolidación como Corporativo Jurídico Constantino Castro y Asociados, ampliando las áreas de práctica, el equipo y la atención empresarial.</p>
-                                    <div class="cca-mt-media">
-                                        <div class="cca-tl-media-wrapper">
-                                            <div class="cca-tl-interactive-card tall" data-milestone="1" tabindex="0" role="button" aria-label="2006 — Estamos creando: Corporativo Jurídico. Clic para ampliar">
-                                                <img src="./assets/img/1.svg" alt="2006 — Estamos creando: Corporativo Jurídico Constantino y Asociados" class="cca-tl-img-main" />
-                                            </div>
+                                </div>
+                                <p class="cca-mt-desc"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Nace el Bufete Jurídico Constantino Castro y Asociados con la visión de ofrecer un servicio legal cercano, ético y comprometido.</span></span></p>
+                                <div class="cca-hx-media-box">
+                                    <div class="cca-tl-media-wrapper">
+                                        <div class="cca-tl-interactive-card" data-milestone="0" tabindex="0" role="button" aria-label="1999 — Inicia el sueño: Bufete Jurídico. Clic para ampliar">
+                                            <img src="./assets/img/2.svg" alt="1999 — Inicia el sueño: Bufete Jurídico Constantino Castro y Asociados" class="cca-tl-img-main" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <!-- 2018 -->
-                    <article class="cca-mt-item" data-status="completed" role="listitem" aria-label="Hito 3: Enfocados a servirte (2018)">
-                        <div class="cca-mt-row">
-                            <div class="cca-mt-node-wrap">
-                                <div class="cca-mt-node" role="img" aria-label="Icono de evolución 2018">
-                                    <i class="fas fa-award" aria-hidden="true"></i>
-                                </div>
+                        <!-- 2006 -->
+                        <article class="cca-hx-milestone is-bottom" data-year="2006" data-status="completed" role="listitem" aria-label="Hito 2: Estamos creando (2006)">
+                            <div class="cca-hx-stem-wrap" aria-hidden="true">
+                                <span class="cca-hx-stem"></span>
+                                <span class="cca-hx-dot"></span>
                             </div>
-                            <div class="cca-mt-card-col">
-                                <div class="cca-mt-card">
-                                    <div class="cca-mt-card-header">
-                                        <div class="cca-mt-year-row">
-                                            <time class="cca-mt-year" datetime="2018" data-counter-number data-start="2006" data-value="2018" data-duration="1350" data-grouping="false">2018</time>
-                                            <span class="cca-mt-year-line" aria-hidden="true"></span>
-                                            <span class="cca-mt-badge is-completed" aria-label="Estado: Completado">
-                                                <span class="cca-mt-badge-dot" aria-hidden="true"></span> Completado
-                                            </span>
+                            <div class="cca-hx-content">
+                                <div class="cca-mt-card-header">
+                                    <div class="cca-mt-year-row">
+                                        <span class="cca-hx-reveal"><time class="cca-hx-reveal-inner cca-mt-year" datetime="2006" data-counter-number data-start="1999" data-value="2006" data-duration="1150" data-grouping="false">2006</time></span>
+                                        <span class="cca-mt-year-line" aria-hidden="true"></span>
+                                    </div>
+                                    <div class="cca-mt-heading-row">
+                                        <div class="cca-mt-node" role="img" aria-label="Icono de consolidación 2006">
+                                            <i class="fas fa-balance-scale" aria-hidden="true"></i>
                                         </div>
                                         <div class="cca-mt-card-heading">
-                                            <span class="cca-mt-category">Evolución</span>
-                                            <h3 class="cca-mt-card-title">Enfocados a servirte</h3>
+                                            <span class="cca-hx-reveal"><span class="cca-hx-reveal-inner cca-mt-category">Consolidación</span></span>
+                                            <h3 class="cca-mt-card-title"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Estamos creando</span></span></h3>
                                         </div>
                                     </div>
-                                    <p class="cca-mt-desc">Evolución a CC&A Corporativo Legal, con imagen renovada y enfoque estratégico en derecho corporativo e inmobiliario.</p>
-                                    <div class="cca-mt-media">
-                                        <div class="cca-tl-duo-grid">
-                                            <div class="cca-tl-interactive-card duo" data-milestone="2" tabindex="0" role="button" aria-label="2018 — Tarjeta de identidad CC&A. Clic para ampliar">
-                                                <img src="./assets/img/3.svg" alt="2018 — Tarjeta CC&A" class="cca-tl-img-main" />
-                                            </div>
-                                            <div class="cca-tl-interactive-card duo" data-milestone="3" tabindex="0" role="button" aria-label="2018 — Portafolio de Servicios CC&A. Clic para ampliar">
-                                                <img src="./assets/img/4.svg" alt="2018 — Servicios CC&A" class="cca-tl-img-main" />
-                                            </div>
+                                </div>
+                                <p class="cca-mt-desc"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Consolidación como Corporativo Jurídico Constantino Castro y Asociados, ampliando las áreas de práctica, el equipo y la atención empresarial.</span></span></p>
+                                <div class="cca-hx-media-box">
+                                    <div class="cca-tl-media-wrapper">
+                                        <div class="cca-tl-interactive-card tall" data-milestone="1" tabindex="0" role="button" aria-label="2006 — Estamos creando: Corporativo Jurídico. Clic para ampliar">
+                                            <img src="./assets/img/1.svg" alt="2006 — Estamos creando: Corporativo Jurídico Constantino y Asociados" class="cca-tl-img-main" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <!-- 2022+ -->
-                    <article class="cca-mt-item" data-status="current" role="listitem" aria-label="Hito 4: Excelencia jurídica todos los días (2022+)">
-                        <div class="cca-mt-row">
-                            <div class="cca-mt-node-wrap">
-                                <div class="cca-mt-node" role="img" aria-label="Icono de proyección actual 2022+">
-                                    <i class="fas fa-clock" aria-hidden="true"></i>
-                                </div>
+                        <!-- 2018 -->
+                        <article class="cca-hx-milestone is-top" data-year="2018" data-status="completed" role="listitem" aria-label="Hito 3: Enfocados a servirte (2018)">
+                            <div class="cca-hx-stem-wrap" aria-hidden="true">
+                                <span class="cca-hx-dot"></span>
+                                <span class="cca-hx-stem"></span>
                             </div>
-                            <div class="cca-mt-card-col">
-                                <div class="cca-mt-card">
-                                    <div class="cca-mt-card-header">
-                                        <div class="cca-mt-year-row">
-                                            <time class="cca-mt-year" datetime="2022" data-counter-number data-start="2018" data-value="2022" data-suffix="+" data-duration="1200" data-grouping="false">2022+</time>
-                                            <span class="cca-mt-year-line" aria-hidden="true"></span>
-                                            <span class="cca-mt-badge is-current" aria-label="Estado: En curso">
-                                                <span class="cca-mt-badge-dot" aria-hidden="true"></span> En curso
-                                            </span>
+                            <div class="cca-hx-content">
+                                <div class="cca-mt-card-header">
+                                    <div class="cca-mt-year-row">
+                                        <span class="cca-hx-reveal"><time class="cca-hx-reveal-inner cca-mt-year" datetime="2018" data-counter-number data-start="2006" data-value="2018" data-duration="1350" data-grouping="false">2018</time></span>
+                                        <span class="cca-mt-year-line" aria-hidden="true"></span>
+                                    </div>
+                                    <div class="cca-mt-heading-row">
+                                        <div class="cca-mt-node" role="img" aria-label="Icono de evolución 2018">
+                                            <i class="fas fa-award" aria-hidden="true"></i>
                                         </div>
                                         <div class="cca-mt-card-heading">
-                                            <span class="cca-mt-category">Proyección Global</span>
-                                            <h3 class="cca-mt-card-title">Excelencia jurídica todos los días</h3>
+                                            <span class="cca-hx-reveal"><span class="cca-hx-reveal-inner cca-mt-category">Evolución</span></span>
+                                            <h3 class="cca-mt-card-title"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Enfocados a servirte</span></span></h3>
                                         </div>
                                     </div>
-                                    <p class="cca-mt-desc">Estudiando, creando y pensando. Los tres pilares éticos de nuestra proyección jurídica nacional e internacional.</p>
-                                    <div class="cca-mt-media">
-                                        <div class="cca-separadores-showcase">
-                                            <div class="cca-separadores-deck" id="ccaSeparadoresDeck">
-                                                <div class="cca-separador-item" data-milestone="4" tabindex="0" role="button" aria-label="Separador 1: Estudiando. Clic para ampliar">
-                                                    <div class="cca-separador-frame">
-                                                        <img src="./assets/img/banners/Separador_1.jpg" alt="Separador: Estudiando" />
-                                                        <div class="cca-separador-glass-pill">
-                                                            <i class="fas fa-graduation-cap"></i> Estudiando
-                                                        </div>
-                                                    </div>
-                                                    <div class="cca-separador-caption">
-                                                        <span class="cca-sep-title">Estudiando</span>
-                                                        <span class="cca-sep-sub">Rigor académico</span>
+                                </div>
+                                <p class="cca-mt-desc"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Evolución a CC&A Corporativo Legal, con imagen renovada y enfoque estratégico en derecho corporativo e inmobiliario.</span></span></p>
+                                <div class="cca-hx-media-box">
+                                    <div class="cca-tl-duo-grid">
+                                        <div class="cca-tl-interactive-card duo" data-milestone="2" tabindex="0" role="button" aria-label="2018 — Tarjeta de identidad CC&A. Clic para ampliar">
+                                            <img src="./assets/img/3.svg" alt="2018 — Tarjeta CC&A" class="cca-tl-img-main" />
+                                        </div>
+                                        <div class="cca-tl-interactive-card duo" data-milestone="3" tabindex="0" role="button" aria-label="2018 — Portafolio de Servicios CC&A. Clic para ampliar">
+                                            <img src="./assets/img/4.svg" alt="2018 — Servicios CC&A" class="cca-tl-img-main" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 2022+ -->
+                        <article class="cca-hx-milestone is-bottom" data-year="2022+" data-status="current" role="listitem" aria-label="Hito 4: Excelencia jurídica todos los días (2022+)">
+                            <div class="cca-hx-stem-wrap" aria-hidden="true">
+                                <span class="cca-hx-stem"></span>
+                                <span class="cca-hx-dot"></span>
+                            </div>
+                            <div class="cca-hx-content">
+                                <div class="cca-mt-card-header">
+                                    <div class="cca-mt-year-row">
+                                        <span class="cca-hx-reveal"><time class="cca-hx-reveal-inner cca-mt-year" datetime="2022" data-counter-number data-start="2018" data-value="2022" data-suffix="+" data-duration="1200" data-grouping="false">2022+</time></span>
+                                        <span class="cca-mt-year-line" aria-hidden="true"></span>
+                                    </div>
+                                    <div class="cca-mt-heading-row">
+                                        <div class="cca-mt-node" role="img" aria-label="Icono de proyección actual 2022+">
+                                            <i class="fas fa-clock" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="cca-mt-card-heading">
+                                            <span class="cca-hx-reveal"><span class="cca-hx-reveal-inner cca-mt-category">Proyección Global</span></span>
+                                            <h3 class="cca-mt-card-title"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Excelencia jurídica todos los días</span></span></h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="cca-mt-desc"><span class="cca-hx-reveal"><span class="cca-hx-reveal-inner">Estudiando, creando y pensando. Los tres pilares éticos de nuestra proyección jurídica nacional e internacional.</span></span></p>
+                                <div class="cca-hx-media-box">
+                                    <div class="cca-separadores-showcase">
+                                        <div class="cca-separadores-deck" id="ccaSeparadoresDeck">
+                                            <div class="cca-separador-item" data-milestone="4" tabindex="0" role="button" aria-label="Separador 1: Estudiando. Clic para ampliar">
+                                                <div class="cca-separador-frame">
+                                                    <img src="./assets/img/banners/Separador_1.jpg" alt="Separador: Estudiando" />
+                                                    <div class="cca-separador-glass-pill">
+                                                        <i class="fas fa-graduation-cap"></i> Estudiando
                                                     </div>
                                                 </div>
+                                                <div class="cca-separador-caption">
+                                                    <span class="cca-sep-title">Estudiando</span>
+                                                    <span class="cca-sep-sub">Rigor académico</span>
+                                                </div>
+                                            </div>
 
-                                                <div class="cca-separador-item" data-milestone="5" tabindex="0" role="button" aria-label="Separador 2: Creando. Clic para ampliar">
-                                                    <div class="cca-separador-frame">
-                                                        <img src="./assets/img/banners/Separador_2.jpg" alt="Separador: Creando" />
-                                                        <div class="cca-separador-glass-pill">
-                                                            <i class="fas fa-lightbulb"></i> Creando
-                                                        </div>
-                                                    </div>
-                                                    <div class="cca-separador-caption">
-                                                        <span class="cca-sep-title">Creando</span>
-                                                        <span class="cca-sep-sub">Soluciones a medida</span>
+                                            <div class="cca-separador-item" data-milestone="5" tabindex="0" role="button" aria-label="Separador 2: Creando. Clic para ampliar">
+                                                <div class="cca-separador-frame">
+                                                    <img src="./assets/img/banners/Separador_2.jpg" alt="Separador: Creando" />
+                                                    <div class="cca-separador-glass-pill">
+                                                        <i class="fas fa-lightbulb"></i> Creando
                                                     </div>
                                                 </div>
+                                                <div class="cca-separador-caption">
+                                                    <span class="cca-sep-title">Creando</span>
+                                                    <span class="cca-sep-sub">Soluciones a medida</span>
+                                                </div>
+                                            </div>
 
-                                                <div class="cca-separador-item" data-milestone="6" tabindex="0" role="button" aria-label="Separador 3: Pensando. Clic para ampliar">
-                                                    <div class="cca-separador-frame">
-                                                        <img src="./assets/img/banners/Separador_3.jpg" alt="Separador: Pensando" />
-                                                        <div class="cca-separador-glass-pill">
-                                                            <i class="fas fa-balance-scale"></i> Pensando
-                                                        </div>
+                                            <div class="cca-separador-item" data-milestone="6" tabindex="0" role="button" aria-label="Separador 3: Pensando. Clic para ampliar">
+                                                <div class="cca-separador-frame">
+                                                    <img src="./assets/img/banners/Separador_3.jpg" alt="Separador: Pensando" />
+                                                    <div class="cca-separador-glass-pill">
+                                                        <i class="fas fa-balance-scale"></i> Pensando
                                                     </div>
-                                                    <div class="cca-separador-caption">
-                                                        <span class="cca-sep-title">Pensando</span>
-                                                        <span class="cca-sep-sub">Vive como piensas</span>
-                                                    </div>
+                                                </div>
+                                                <div class="cca-separador-caption">
+                                                    <span class="cca-sep-title">Pensando</span>
+                                                    <span class="cca-sep-sub">Vive como piensas</span>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
                 </div>
-
-                <div class="cca-mt-end-dot" aria-hidden="true"></div>
             </div>
         </section>
+
+    </section>
+
+    <section style="font-weight: 900;" class="py-5 img-estatua bg-negro">
+
+        <div class="col-12 col-md-11 col-lg-10 col-xl-10 mx-auto aparece" id="cards">
+
+            <div class="row w-100 px-0 mx-0">
+
+                <div class="col-12 pb-4">
+
+                    <p class="subtitle text-center mb-0">¿Qué hacemos?</p>
+
+                    <h2 class="title text-center">Servicios</h2>
+
+                </div>
+
+                <div class="col-12 col-lg-10 mx-auto">
+                    <style>
+                        .srv-accordion {
+                            width: 100%;
+                        }
+
+                        .srv-item {
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+                            overflow: hidden;
+                        }
+
+                        .srv-header {
+                            display: flex;
+                            align-items: center;
+                            gap: 20px;
+                            padding: 22px 10px;
+                            cursor: pointer;
+                            user-select: none;
+                            transition: background 0.2s;
+                        }
+
+                        .srv-header:hover {
+                            background: rgba(255, 255, 255, 0.04);
+                            border-radius: 8px;
+                        }
+
+                        .srv-icon {
+                            width: 64px;
+                            height: 64px;
+                            flex-shrink: 0;
+                        }
+
+                        .srv-title-wrap {
+                            flex: 1;
+                        }
+
+                        .srv-title {
+                            font-family: Cinzel, serif;
+                            font-size: 18px;
+                            font-weight: 900;
+                            color: #ffffff;
+                            letter-spacing: 2px;
+                            margin: 0;
+                        }
+
+                        .srv-subtitle {
+                            font-family: Lato, sans-serif;
+                            font-size: 12px;
+                            color: #aaa;
+                            margin: 0;
+                            margin-top: 3px;
+                            letter-spacing: 1px;
+                            text-transform: uppercase;
+                        }
+
+                        .srv-arrow {
+                            font-size: 14px;
+                            color: #aaa;
+                            transition: transform 0.35s ease;
+                            flex-shrink: 0;
+                        }
+
+                        .srv-item.open .srv-arrow {
+                            transform: rotate(180deg);
+                        }
+
+                        .srv-body {
+                            max-height: 0;
+                            overflow: hidden;
+                            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+                        }
+
+                        .srv-body.open {
+                            max-height: 400px;
+                        }
+
+                        .srv-list {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                            padding: 10px 10px 28px 84px;
+                            list-style: none;
+                            margin: 0;
+                        }
+
+                        .srv-list li {
+                            background: rgba(255, 255, 255, 0.07);
+                            border-radius: 20px;
+                            padding: 6px 16px;
+                            font-family: Lato, sans-serif;
+                            font-size: 13px;
+                            color: #ddd;
+                            letter-spacing: 0.5px;
+                        }
+
+                        @media (max-width: 767px) {
+                            .srv-list {
+                                padding-left: 0;
+                            }
+
+                            .srv-icon {
+                                width: 48px;
+                                height: 48px;
+                            }
+
+                            .srv-title {
+                                font-size: 15px;
+                            }
+                        }
+                    </style>
+
+                    <div class="srv-accordion" id="serviciosAccordion">
+
+                        <div class="srv-item" id="srv-corp">
+                            <div class="srv-header" onclick="toggleSrv('srv-corp')">
+                                <img src="./assets/img/Iconos/circle-1.png" class="srv-icon" alt="" />
+                                <div class="srv-title-wrap">
+                                    <p class="srv-title">CORPORATIVO</p>
+                                    <p class="srv-subtitle">Derecho empresarial</p>
+                                </div>
+                                <i class="fas fa-chevron-down srv-arrow"></i>
+                            </div>
+                            <div class="srv-body" id="body-srv-corp">
+                                <ul class="srv-list">
+                                    <li>Fusiones y adquisiciones</li>
+                                    <li>Títulos accionarios</li>
+                                    <li>Transformaciones y escisiones</li>
+                                    <li>Reestructuras corporativas y financieras</li>
+                                    <li>Inversión extranjera</li>
+                                    <li>Comercio electrónico</li>
+                                    <li>Logística corporativa</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="srv-item" id="srv-inmo">
+                            <div class="srv-header" onclick="toggleSrv('srv-inmo')">
+                                <img src="./assets/img/Iconos/circle-2.png" class="srv-icon" alt="" />
+                                <div class="srv-title-wrap">
+                                    <p class="srv-title">INMOBILIARIO</p>
+                                    <p class="srv-subtitle">Bienes raíces</p>
+                                </div>
+                                <i class="fas fa-chevron-down srv-arrow"></i>
+                            </div>
+                            <div class="srv-body" id="body-srv-inmo">
+                                <ul class="srv-list">
+                                    <li>Estrategias en adquisición de inmuebles</li>
+                                    <li>Renta y administración de bienes inmuebles</li>
+                                    <li>Creatividad en bienes raíces</li>
+                                    <li>Comercialización inmobiliaria</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="srv-item" id="srv-const">
+                            <div class="srv-header" onclick="toggleSrv('srv-const')">
+                                <img src="./assets/img/Iconos/circle-3.png" class="srv-icon" alt="" />
+                                <div class="srv-title-wrap">
+                                    <p class="srv-title">CONSTITUCIONAL</p>
+                                    <p class="srv-subtitle">Amparo y garantías</p>
+                                </div>
+                                <i class="fas fa-chevron-down srv-arrow"></i>
+                            </div>
+                            <div class="srv-body" id="body-srv-const">
+                                <ul class="srv-list">
+                                    <li>Juicio de Amparo</li>
+                                    <li>Controversias constitucionales</li>
+                                    <li>Acciones de inconstitucionalidad</li>
+                                    <li>Derechos Humanos</li>
+                                    <li>Amparo directo e indirecto</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="srv-item" id="srv-amb">
+                            <div class="srv-header" onclick="toggleSrv('srv-amb')">
+                                <img src="./assets/img/Iconos/circle-4.png" class="srv-icon" alt="" />
+                                <div class="srv-title-wrap">
+                                    <p class="srv-title">AMBIENTAL</p>
+                                    <p class="srv-subtitle">Derecho ambiental</p>
+                                </div>
+                                <i class="fas fa-chevron-down srv-arrow"></i>
+                            </div>
+                            <div class="srv-body" id="body-srv-amb">
+                                <ul class="srv-list">
+                                    <li>Cumplimiento y regulación ambiental</li>
+                                    <li>Impacto ambiental</li>
+                                    <li>Permisos y licencias ambientales</li>
+                                    <li>Asesoría ambiental en proyectos inmobiliarios y corporativos</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <script>
+                        var currentOpen = null;
+                        function toggleSrv(id) {
+                            var item = document.getElementById(id);
+                            var body = document.getElementById('body-' + id);
+                            var isOpen = item.classList.contains('open');
+                            if (currentOpen && currentOpen !== id) {
+                                var prevItem = document.getElementById(currentOpen);
+                                var prevBody = document.getElementById('body-' + currentOpen);
+                                prevItem.classList.remove('open');
+                                prevBody.classList.remove('open');
+                            }
+                            if (!isOpen) {
+                                item.classList.add('open');
+                                body.classList.add('open');
+                                currentOpen = id;
+                            } else {
+                                item.classList.remove('open');
+                                body.classList.remove('open');
+                                currentOpen = null;
+                            }
+                        }
+                    </script>
+
+                </div>
+
+                <div class="col-12 text-center pt-4 pb-2">
+                    <a href="servicios.html" class="cca-btn-ver-mas-servicios">
+                        <span>Ver más servicios</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         GALERÍA 3D DE AFILIACIONES — Acceso directo a afiliaciones.html
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="cca-aff3d-section" id="afiliaciones-3d" tabindex="0" aria-label="Galería interactiva de afiliaciones y membresías institucionales de CC&A Abogados">
+        <div class="cca-aff3d-shell">
+            <header class="cca-aff3d-header">
+                <span class="cca-aff3d-kicker">Red Institucional</span>
+                <h2 class="cca-aff3d-title">Afiliaciones</h2>
+                <p class="cca-aff3d-sub">Colegios, cámaras y alianzas internacionales que respaldan nuestra práctica legal.</p>
+            </header>
+
+            <div class="cca-aff3d-stage" aria-live="polite">
+                <svg class="cca-aff3d-orbit-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+                    <ellipse cx="500" cy="168" rx="438" ry="86" fill="none" stroke="rgba(201, 161, 55, 0.28)" stroke-width="1" />
+                    <ellipse cx="500" cy="168" rx="348" ry="62" fill="none" stroke="rgba(41, 41, 41, 0.05)" stroke-width="1" stroke-dasharray="3 7" />
+                </svg>
+                <div class="cca-aff3d-world"></div>
+            </div>
+
+            <div class="cca-aff3d-footer">
+                <div class="cca-aff3d-active-meta">
+                    <span class="cca-aff3d-index" data-aff3d-index>01 / 07</span>
+                    <div class="cca-aff3d-active-copy">
+                        <strong class="cca-aff3d-active-name" data-aff3d-name>AMPI México</strong>
+                        <span class="cca-aff3d-active-role" data-aff3d-role>Asociación Mexicana de Profesionales Inmobiliarios</span>
+                    </div>
+                </div>
+
+                <div class="cca-aff3d-controls" role="group" aria-label="Controles de afiliaciones">
+                    <button type="button" class="cca-aff3d-nav" data-aff3d-prev aria-label="Afiliación anterior">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <div class="cca-aff3d-tabs" data-aff3d-tabs role="tablist" aria-label="Seleccionar afiliación"></div>
+                    <button type="button" class="cca-aff3d-nav" data-aff3d-next aria-label="Siguiente afiliación">
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <a href="afiliaciones.html" class="cca-aff3d-cta">
+                    <span>Ver todas las afiliaciones</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-3 pb-5 aparece">
 
         <script>
             function ccaToggleFaq(index) {
@@ -1524,250 +2010,6 @@ https://twitter.com/marco_bf
 
     </section>
 
-    <section style="font-weight: 900;" class="py-5 img-estatua bg-negro">
-
-        <div class="col-12 col-md-11 col-lg-10 col-xl-10 mx-auto aparece" id="cards">
-
-            <div class="row w-100 px-0 mx-0">
-
-                <div class="col-12 pb-4">
-
-                    <p class="subtitle text-center mb-0">¿Qué hacemos?</p>
-
-                    <h2 class="title text-center">Servicios</h2>
-
-                </div>
-
-                <div class="col-12 col-lg-10 mx-auto">
-                    <style>
-                        .srv-accordion {
-                            width: 100%;
-                        }
-
-                        .srv-item {
-                            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-                            overflow: hidden;
-                        }
-
-                        .srv-header {
-                            display: flex;
-                            align-items: center;
-                            gap: 20px;
-                            padding: 22px 10px;
-                            cursor: pointer;
-                            user-select: none;
-                            transition: background 0.2s;
-                        }
-
-                        .srv-header:hover {
-                            background: rgba(255, 255, 255, 0.04);
-                            border-radius: 8px;
-                        }
-
-                        .srv-icon {
-                            width: 64px;
-                            height: 64px;
-                            flex-shrink: 0;
-                        }
-
-                        .srv-title-wrap {
-                            flex: 1;
-                        }
-
-                        .srv-title {
-                            font-family: Cinzel, serif;
-                            font-size: 18px;
-                            font-weight: 900;
-                            color: #ffffff;
-                            letter-spacing: 2px;
-                            margin: 0;
-                        }
-
-                        .srv-subtitle {
-                            font-family: Lato, sans-serif;
-                            font-size: 12px;
-                            color: #aaa;
-                            margin: 0;
-                            margin-top: 3px;
-                            letter-spacing: 1px;
-                            text-transform: uppercase;
-                        }
-
-                        .srv-arrow {
-                            font-size: 14px;
-                            color: #aaa;
-                            transition: transform 0.35s ease;
-                            flex-shrink: 0;
-                        }
-
-                        .srv-item.open .srv-arrow {
-                            transform: rotate(180deg);
-                        }
-
-                        .srv-body {
-                            max-height: 0;
-                            overflow: hidden;
-                            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-                        }
-
-                        .srv-body.open {
-                            max-height: 400px;
-                        }
-
-                        .srv-list {
-                            display: flex;
-                            flex-wrap: wrap;
-                            gap: 10px;
-                            padding: 10px 10px 28px 84px;
-                            list-style: none;
-                            margin: 0;
-                        }
-
-                        .srv-list li {
-                            background: rgba(255, 255, 255, 0.07);
-                            border-radius: 20px;
-                            padding: 6px 16px;
-                            font-family: Lato, sans-serif;
-                            font-size: 13px;
-                            color: #ddd;
-                            letter-spacing: 0.5px;
-                        }
-
-                        @media (max-width: 767px) {
-                            .srv-list {
-                                padding-left: 0;
-                            }
-
-                            .srv-icon {
-                                width: 48px;
-                                height: 48px;
-                            }
-
-                            .srv-title {
-                                font-size: 15px;
-                            }
-                        }
-                    </style>
-
-                    <div class="srv-accordion" id="serviciosAccordion">
-
-                        <div class="srv-item" id="srv-corp">
-                            <div class="srv-header" onclick="toggleSrv('srv-corp')">
-                                <img src="./assets/img/Iconos/circle-1.png" class="srv-icon" alt="" />
-                                <div class="srv-title-wrap">
-                                    <p class="srv-title">CORPORATIVO</p>
-                                    <p class="srv-subtitle">Derecho empresarial</p>
-                                </div>
-                                <i class="fas fa-chevron-down srv-arrow"></i>
-                            </div>
-                            <div class="srv-body" id="body-srv-corp">
-                                <ul class="srv-list">
-                                    <li>Fusiones y adquisiciones</li>
-                                    <li>Títulos accionarios</li>
-                                    <li>Transformaciones y escisiones</li>
-                                    <li>Reestructuras corporativas y financieras</li>
-                                    <li>Inversión extranjera</li>
-                                    <li>Comercio electrónico</li>
-                                    <li>Logística corporativa</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="srv-item" id="srv-inmo">
-                            <div class="srv-header" onclick="toggleSrv('srv-inmo')">
-                                <img src="./assets/img/Iconos/circle-2.png" class="srv-icon" alt="" />
-                                <div class="srv-title-wrap">
-                                    <p class="srv-title">INMOBILIARIO</p>
-                                    <p class="srv-subtitle">Bienes raíces</p>
-                                </div>
-                                <i class="fas fa-chevron-down srv-arrow"></i>
-                            </div>
-                            <div class="srv-body" id="body-srv-inmo">
-                                <ul class="srv-list">
-                                    <li>Estrategias en adquisición de inmuebles</li>
-                                    <li>Renta y administración de bienes inmuebles</li>
-                                    <li>Creatividad en bienes raíces</li>
-                                    <li>Comercialización inmobiliaria</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="srv-item" id="srv-const">
-                            <div class="srv-header" onclick="toggleSrv('srv-const')">
-                                <img src="./assets/img/Iconos/circle-3.png" class="srv-icon" alt="" />
-                                <div class="srv-title-wrap">
-                                    <p class="srv-title">CONSTITUCIONAL</p>
-                                    <p class="srv-subtitle">Amparo y garantías</p>
-                                </div>
-                                <i class="fas fa-chevron-down srv-arrow"></i>
-                            </div>
-                            <div class="srv-body" id="body-srv-const">
-                                <ul class="srv-list">
-                                    <li>Juicio de Amparo</li>
-                                    <li>Controversias constitucionales</li>
-                                    <li>Acciones de inconstitucionalidad</li>
-                                    <li>Derechos Humanos</li>
-                                    <li>Amparo directo e indirecto</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="srv-item" id="srv-amb">
-                            <div class="srv-header" onclick="toggleSrv('srv-amb')">
-                                <img src="./assets/img/Iconos/circle-4.png" class="srv-icon" alt="" />
-                                <div class="srv-title-wrap">
-                                    <p class="srv-title">AMBIENTAL</p>
-                                    <p class="srv-subtitle">Derecho ambiental</p>
-                                </div>
-                                <i class="fas fa-chevron-down srv-arrow"></i>
-                            </div>
-                            <div class="srv-body" id="body-srv-amb">
-                                <ul class="srv-list">
-                                    <li>Cumplimiento y regulación ambiental</li>
-                                    <li>Impacto ambiental</li>
-                                    <li>Permisos y licencias ambientales</li>
-                                    <li>Asesoría ambiental en proyectos inmobiliarios y corporativos</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <script>
-                        var currentOpen = null;
-                        function toggleSrv(id) {
-                            var item = document.getElementById(id);
-                            var body = document.getElementById('body-' + id);
-                            var isOpen = item.classList.contains('open');
-                            if (currentOpen && currentOpen !== id) {
-                                var prevItem = document.getElementById(currentOpen);
-                                var prevBody = document.getElementById('body-' + currentOpen);
-                                prevItem.classList.remove('open');
-                                prevBody.classList.remove('open');
-                            }
-                            if (!isOpen) {
-                                item.classList.add('open');
-                                body.classList.add('open');
-                                currentOpen = id;
-                            } else {
-                                item.classList.remove('open');
-                                body.classList.remove('open');
-                                currentOpen = null;
-                            }
-                        }
-                    </script>
-
-                </div>
-
-                <div class="col-12 text-center pt-4 pb-2">
-                    <a href="servicios.html" class="cca-btn-ver-mas-servicios">
-                        <span>Ver más servicios</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-
-    </section>
-
     <section style="background-image: url(./assets/img/Marble_w.jpg);">
 
         <div class="container">
@@ -2022,17 +2264,30 @@ https://twitter.com/marco_bf
             <style>
                 .pro-map-container {
                     position: relative;
+                    height: 300px;
+                    background: #262626;
                     border-radius: 15px;
                     overflow: hidden;
+                    isolation: isolate;
                     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
                     margin: 3rem 2rem 1rem 2rem;
                     border: 1px solid #444;
                 }
 
-                .pro-map-iframe {
-                    filter: grayscale(100%) contrast(90%);
+                .pro-map-frame {
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
-                    height: 300px;
+                    height: 100%;
+                    filter: grayscale(100%) contrast(90%);
+                }
+
+                .pro-map-iframe {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100% !important;
+                    height: 100% !important;
                     border: 0;
                     display: block;
                 }
@@ -2043,7 +2298,7 @@ https://twitter.com/marco_bf
                     left: 0;
                     width: 100%;
                     height: 100%;
-                    background: rgba(0, 0, 0, 0.4);
+                    background: rgba(0, 0, 0, 0.38);
                     display: flex;
                     justify-content: center;
                     align-items: center;
@@ -2052,6 +2307,7 @@ https://twitter.com/marco_bf
                     cursor: pointer;
                     transition: opacity 0.3s;
                     z-index: 10;
+                    padding: 0 12px;
                 }
 
                 .pro-map-overlay i {
@@ -2063,6 +2319,13 @@ https://twitter.com/marco_bf
                 .pro-map-container.active .pro-map-overlay {
                     opacity: 0;
                     pointer-events: none;
+                }
+
+                @media (max-width: 767px) {
+                    .pro-map-container {
+                        margin: 2rem 0.75rem 1rem 0.75rem;
+                        height: 320px;
+                    }
                 }
 
                 .btn-mapa {
@@ -2094,9 +2357,13 @@ https://twitter.com/marco_bf
                         Haz clic para interactuar
                     </div>
                 </div>
-                <iframe class="pro-map-iframe"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.5825904709877!2d-98.8863683!3d19.300866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce1e4faaaaaaab%3A0xa9f52054c934c64c!2sCCA%20ABOGADOS!5e0!3m2!1ses!2smx!4v1724542800000!5m2!1ses!2smx"
-                    allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+                <div class="pro-map-frame">
+                    <iframe class="pro-map-iframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.5825904709877!2d-98.8863683!3d19.300866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce1e4faaaaaaab%3A0xa9f52054c934c64c!2sCCA%20ABOGADOS!5e0!3m2!1ses!2smx!4v1724542800000!5m2!1ses!2smx"
+                        width="100%" height="300" title="Ubicación de CC&A Abogados en Google Maps"
+                        referrerpolicy="no-referrer-when-downgrade" allowfullscreen="" aria-hidden="false"
+                        tabindex="0"></iframe>
+                </div>
             </div>
             <a href="https://www.google.com/maps/place/CCA+ABOGADOS/@19.300866,-98.8863683,17z/" target="_blank"
                 class="btn-mapa"><i class="fas fa-map-marker-alt"></i> Abrir en Google Maps</a>
@@ -2511,9 +2778,11 @@ https://twitter.com/marco_bf
 
         <script src="assets/mail/contact_me.js"></script>
 
+        <script src="./assets/js/hero-carousel.js"></script>
+        <script src="./assets/js/affiliations-3d.js"></script>
         <script src="./assets/js/timeline-lightbox.js"></script>
         <script src="./assets/js/scroll-progress.js"></script>
-        <script src="./assets/js/modern-timeline.js"></script>
+        <script src="./assets/js/hyperiux-timeline.js"></script>
         <script src="./assets/js/counter-number.js"></script>
 
 </body>

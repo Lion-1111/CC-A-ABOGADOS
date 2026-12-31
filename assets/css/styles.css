@@ -790,39 +790,50 @@ hr {
   box-shadow: 0px 4px 20px rgba(41, 41, 41, 0.45);
   animation: effect 5s infinite ease-in;
 }
-/* Globito de texto flotante sobre la bolita de WhatsApp */
+/* Globito de texto flotante elegante (solo en hover desktop, oculto en móvil) */
 .whatsapp-button::before {
-  content: "¡Asesoría Inmediata!";
+  content: "Asesoría Inmediata";
   position: absolute;
-  bottom: 65px;
-  right: 0;
-  background: #292929;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  color: #fff;
+  bottom: 50%;
+  right: 68px;
+  transform: translateY(50%) translateX(8px);
+  background: #1f1f22;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  color: #f6eed4;
   font-family: 'Lato', sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   white-space: nowrap;
-  padding: 6px 12px;
-  border-radius: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   pointer-events: none;
-  animation: fadeInBubble 1s ease forwards;
+  opacity: 0;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Triangulito que conecta el globito con la bolita */
 .whatsapp-button::after {
-  content: "";
-  position: absolute;
-  bottom: 58px;
-  right: 18px;
-  border-width: 7px 7px 0 7px;
-  border-style: solid;
-  border-color: #292929 transparent transparent transparent;
-  pointer-events: none;
+  display: none;
 }
-@keyframes fadeInBubble {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+.whatsapp-button:hover::before,
+.whatsapp-button:focus-visible::before {
+  opacity: 1;
+  transform: translateY(50%) translateX(0);
+}
+@media (max-width: 767px) {
+  .whatsapp-button {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    bottom: 16px;
+    right: 14px;
+    box-shadow: 0 8px 22px rgba(20, 20, 24, 0.34);
+  }
+  .whatsapp-button::before,
+  .whatsapp-button::after {
+    display: none !important;
+  }
 }
 .phone-button {
   position: fixed;
@@ -2016,3 +2027,1868 @@ body.cca-modal-open {
 .cca-scroll-progress-pct.pct-left { left: 16px; }
 .cca-scroll-progress-pct.pct-right { right: 16px; }
 .cca-scroll-progress-pct.pct-center { left: 50%; transform: translateX(-50%); }
+
+
+/* ══════════════════════════════════════════════════════════════
+   HYPERIUX HORIZONTAL PINNED TIMELINE — NUESTRA HISTORIA
+   Mantiene exactamente el contenido, iconos, textos e imágenes
+   originales de CC&A con animación horizontal en scroll.
+   ══════════════════════════════════════════════════════════════ */
+.cca-hx-section {
+  --hx-gold: #d4af37;
+  --hx-gold-bright: #eab308;
+  --hx-gold-deep: #a67c10;
+  --hx-ink: #1f1f1f;
+  --hx-muted: #555555;
+  --hx-line-base: rgba(41, 41, 41, 0.14);
+
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 200vh;
+  background-image: url(../img/Marble_w.jpg);
+  background-size: cover;
+  background-position: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  overflow-x: clip;
+}
+
+.cca-hx-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-top: 84px;
+  padding-bottom: 24px;
+  box-sizing: border-box;
+  background-image:
+    radial-gradient(ellipse 75% 58% at 50% 50%, rgba(255, 252, 244, 0.72) 0%, rgba(248, 245, 236, 0.25) 55%, rgba(41, 41, 41, 0.05) 100%),
+    url(../img/Marble_w.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Architectural hairline frame at top & bottom of the marble gallery */
+.cca-hx-sticky::before,
+.cca-hx-sticky::after {
+  content: "";
+  position: absolute;
+  left: clamp(16px, 4vw, 56px);
+  right: clamp(16px, 4vw, 56px);
+  height: 1px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 22%, rgba(212, 175, 55, 0.35) 78%, transparent 100%);
+}
+
+.cca-hx-sticky::before { top: 82px; }
+.cca-hx-sticky::after { bottom: 18px; }
+
+.cca-hx-track {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  max-height: 760px;
+  width: max-content;
+  padding: 0 52px 0 clamp(24px, 4.5vw, 64px);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.cca-hx-track.is-centered {
+  margin: 0 auto;
+}
+
+/* Main storyline canvas with central horizontal golden rail */
+.cca-hx-canvas {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  padding-right: 28px;
+}
+
+/* Central horizontal rail */
+.cca-hx-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cca-hx-rail-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--hx-line-base);
+  border-radius: 9999px;
+}
+
+.cca-hx-rail-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: linear-gradient(90deg, #b88918 0%, #d4af37 52%, #fde047 92%, #fff8d6 100%);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.62);
+  border-radius: 9999px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Liquid-brass leading glow on the active tip of the rail */
+.cca-hx-rail-fill::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  transform: translate(50%, -50%);
+  background: #fde047;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 0 18px rgba(253, 224, 71, 0.9);
+}
+
+.cca-hx-rail-dot-start,
+.cca-hx-rail-dot-end {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  margin-top: -6px;
+  z-index: 3;
+}
+
+.cca-hx-rail-dot-start {
+  left: -6px;
+  background: var(--hx-gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.55);
+}
+
+.cca-hx-rail-dot-end {
+  right: -6px;
+  background: #ffffff;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.cca-hx-rail-dot-end.is-lit {
+  background: var(--hx-gold);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.32), 0 0 16px rgba(234, 179, 8, 0.65);
+  transform: scale(1.15);
+}
+
+/* Original header split gracefully above & below center rail */
+.cca-hx-intro {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(230px, 21vw, 310px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-right: clamp(24px, 2.8vw, 44px);
+}
+
+.cca-hx-intro-top {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+
+.cca-hx-intro-bottom {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 20px;
+}
+
+.cca-hx-section .cca-mt-label {
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.cca-hx-section .cca-mt-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.cca-hx-section .cca-mt-subtitle {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 260px;
+}
+
+.cca-hx-section .blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px) brightness(0.75);
+  transform: translateY(16px) scale(0.96);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-right: 0.24em;
+}
+
+.cca-hx-section.is-visible .blur-word {
+  opacity: 1;
+  filter: blur(0px) brightness(1);
+  transform: translateY(0) scale(1);
+}
+
+/* Alternating Top / Bottom milestones */
+.cca-hx-milestone {
+  --hx-px: 0px;
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(320px, 28vw, 410px);
+  height: 50%;
+  padding-left: 24px;
+  margin-right: clamp(20px, 2.6vw, 42px);
+  box-sizing: border-box;
+  z-index: 4;
+}
+
+/* Giant architectural watermark year behind each plaque (echoes existing data-year) */
+.cca-hx-milestone::before {
+  content: attr(data-year);
+  position: absolute;
+  right: -4px;
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: clamp(72px, 7.6vw, 118px);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: rgba(184, 137, 24, 0.085);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(var(--hx-px), 0, 0);
+  transition: color 0.55s ease;
+  user-select: none;
+}
+
+.cca-hx-milestone.is-top::before {
+  bottom: 10px;
+}
+
+.cca-hx-milestone.is-bottom::before {
+  top: 10px;
+}
+
+.cca-hx-milestone.is-active::before,
+.cca-hx-milestone:hover::before {
+  color: rgba(184, 137, 24, 0.145);
+}
+
+/* Brass diamond anchor right on the central rail at each stem base */
+.cca-hx-stem-wrap::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 2px solid rgba(212, 175, 55, 0.55);
+  transform: translate(-50%, 0) rotate(45deg);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  z-index: 5;
+}
+
+.cca-hx-milestone.is-top .cca-hx-stem-wrap::after {
+  bottom: -4.5px;
+}
+
+.cca-hx-milestone.is-bottom .cca-hx-stem-wrap::after {
+  top: -4.5px;
+}
+
+.cca-hx-milestone.is-revealed .cca-hx-stem-wrap::after,
+.cca-hx-milestone.is-active .cca-hx-stem-wrap::after {
+  background: #d4af37;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 0 12px rgba(212, 175, 55, 0.6);
+}
+
+.cca-hx-milestone:last-child {
+  margin-right: 14px;
+}
+
+.cca-hx-milestone.is-top {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+}
+
+.cca-hx-milestone.is-bottom {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 16px;
+}
+
+.cca-hx-milestone:hover {
+  z-index: 25;
+}
+
+/* Vertical stem & golden anchor dot (Hyperiux signature) */
+.cca-hx-stem-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+}
+
+.cca-hx-stem {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #eab308 0%, #d4af37 60%, #b88918 100%);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+  will-change: transform;
+}
+
+.cca-hx-milestone.is-top .cca-hx-stem {
+  bottom: 0;
+  top: 18px;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+}
+
+.cca-hx-milestone.is-bottom .cca-hx-stem {
+  top: 0;
+  bottom: 18px;
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.cca-hx-dot {
+  position: absolute;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #d4af37;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 0 14px rgba(212, 175, 55, 0.55);
+  transform: translateX(-50%) scale(0);
+  will-change: transform;
+}
+
+.cca-hx-milestone.is-top .cca-hx-dot {
+  top: 10px;
+}
+
+.cca-hx-milestone.is-bottom .cca-hx-dot {
+  bottom: 10px;
+}
+
+.cca-hx-milestone[data-status="current"] .cca-hx-dot {
+  animation: ccaHxPulse 2s ease-in-out infinite;
+}
+
+@keyframes ccaHxPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.28), 0 0 14px rgba(212, 175, 55, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.14), 0 0 22px rgba(234, 179, 8, 0.75); }
+}
+
+/* Milestone plaque surface — double-hairline museum aesthetic */
+.cca-hx-content {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 249, 242, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 14px;
+  padding: 14px 16px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 14px 34px rgba(24, 20, 12, 0.08),
+    0 2px 6px rgba(24, 20, 12, 0.04);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.4s ease,
+              background 0.35s ease;
+}
+
+/* Engraved top champagne-gold hairline accent */
+.cca-hx-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.75) 50%, transparent 100%);
+  opacity: 0.45;
+  transition: opacity 0.4s ease, left 0.45s ease, right 0.45s ease;
+}
+
+/* Soft satin sheen sweeping once when a plaque becomes active */
+.cca-hx-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(253, 224, 71, 0.14) 50%, transparent 70%);
+  transform: translateX(-115%);
+  pointer-events: none;
+}
+
+.cca-hx-milestone.is-active .cca-hx-content,
+.cca-hx-milestone:hover .cca-hx-content {
+  border-color: rgba(212, 175, 55, 0.78);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.99) 0%, rgba(253, 250, 244, 0.96) 100%);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 22px 48px rgba(24, 20, 12, 0.12),
+    0 0 28px rgba(212, 175, 55, 0.22);
+}
+
+.cca-hx-milestone.is-active .cca-hx-content::before,
+.cca-hx-milestone:hover .cca-hx-content::before {
+  opacity: 1;
+  left: 0;
+  right: 0;
+}
+
+.cca-hx-milestone.is-active .cca-hx-content::after {
+  animation: ccaHxSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@keyframes ccaHxSheen {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(115%); }
+}
+
+/* Masked line-reveal wrappers (SplitText-style) */
+.cca-hx-reveal {
+  display: block;
+  overflow: hidden;
+  line-height: inherit;
+}
+
+.cca-hx-reveal-inner {
+  display: block;
+  will-change: transform, opacity;
+  transform: translate3d(0, 106%, 0);
+  opacity: 0;
+}
+
+/* Original card header pieces kept intact inside compact horizontal layout */
+.cca-hx-section .cca-mt-card-header {
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.cca-hx-section .cca-mt-year-row {
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.cca-hx-section .cca-mt-year {
+  font-size: clamp(22px, 2.2vw, 29px);
+}
+
+.cca-hx-section .cca-mt-badge {
+  font-size: 9.5px;
+  padding: 2px 9px;
+}
+
+.cca-hx-section .cca-mt-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cca-hx-section .cca-mt-node {
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+  flex-shrink: 0;
+  background: linear-gradient(145deg, #292929 0%, #1a1a1a 100%);
+  color: #d4af37;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), 0 0 0 2px rgba(212, 175, 55, 0.35);
+}
+
+.cca-hx-section .cca-mt-category {
+  font-size: 10px;
+  margin-bottom: 1px;
+}
+
+.cca-hx-section .cca-mt-card-title {
+  font-size: clamp(13px, 1.15vw, 15.5px);
+  line-height: 1.2;
+}
+
+.cca-hx-section .cca-mt-desc {
+  font-size: 12px;
+  line-height: 1.44;
+  margin: 0 0 9px;
+}
+
+/* Original media previews sized cleanly so cards never clip vertically */
+.cca-hx-media-box {
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.96);
+}
+
+.cca-hx-section .cca-tl-media-wrapper {
+  margin: 0;
+}
+
+.cca-hx-section .cca-tl-interactive-card {
+  padding: 6px;
+  border-radius: 10px;
+  min-height: 0;
+}
+
+.cca-hx-section .cca-tl-interactive-card.tall {
+  min-height: 0;
+}
+
+.cca-hx-section .cca-tl-img-main {
+  max-height: clamp(78px, 13.5vh, 132px);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.cca-hx-section .cca-tl-duo-grid {
+  display: flex;
+  flex-direction: row !important;
+  gap: 8px;
+  margin: 0;
+}
+
+.cca-hx-section .cca-tl-interactive-card.duo {
+  padding: 5px;
+}
+
+.cca-hx-section .cca-tl-interactive-card.duo .cca-tl-img-main {
+  max-height: clamp(74px, 13vh, 122px);
+}
+
+.cca-hx-section .cca-separadores-showcase {
+  margin: 0;
+}
+
+.cca-hx-section .cca-separadores-deck {
+  padding: 4px 4px 0;
+  gap: 10px;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cca-hx-section .cca-separador-item {
+  width: 31%;
+  max-width: 82px;
+}
+
+.cca-hx-section .cca-separador-frame img {
+  max-height: clamp(68px, 11.5vh, 112px);
+  width: 100%;
+  object-fit: cover;
+}
+
+.cca-hx-section .cca-separador-caption {
+  margin-top: 3px;
+}
+
+.cca-hx-section .cca-sep-title {
+  font-size: 9.5px;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+}
+
+.cca-hx-section .cca-sep-sub {
+  font-size: 8.5px;
+  line-height: 1.15;
+}
+
+.cca-hx-section .cca-separadores-instruction {
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+/* Mobile calibration (<= 767px) — zero horizontal scrollbar */
+@media (max-width: 767px) {
+  .cca-hx-sticky {
+    padding-top: 74px;
+    padding-bottom: 20px;
+  }
+
+  .cca-hx-sticky::before { top: 70px; }
+  .cca-hx-sticky::after { bottom: 12px; }
+
+  .cca-hx-milestone::before {
+    font-size: 62px;
+    right: 2px;
+  }
+
+  .cca-hx-track {
+    padding: 0 28px 0 18px;
+  }
+
+  .cca-hx-intro {
+    width: 215px;
+    padding-right: 18px;
+  }
+
+  .cca-hx-intro-top {
+    padding-bottom: 14px;
+  }
+
+  .cca-hx-intro-bottom {
+    padding-top: 14px;
+  }
+
+  .cca-hx-section .cca-mt-title {
+    font-size: 28px;
+  }
+
+  .cca-hx-section .cca-mt-subtitle {
+    font-size: 12.5px;
+  }
+
+  .cca-hx-milestone {
+    width: 290px;
+    padding-left: 16px;
+    margin-right: 18px;
+  }
+
+  .cca-hx-milestone.is-top {
+    padding-bottom: 12px;
+  }
+
+  .cca-hx-milestone.is-bottom {
+    padding-top: 12px;
+  }
+
+  .cca-hx-content {
+    padding: 10px 12px;
+  }
+
+  .cca-hx-section .cca-mt-year {
+    font-size: 21px;
+  }
+
+  .cca-hx-section .cca-mt-node {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+
+  .cca-hx-section .cca-mt-card-title {
+    font-size: 12.5px;
+  }
+
+  .cca-hx-section .cca-mt-desc {
+    font-size: 11px;
+    line-height: 1.36;
+    margin-bottom: 6px;
+  }
+
+  .cca-hx-section .cca-tl-img-main {
+    max-height: clamp(64px, 11.5vh, 96px);
+  }
+
+  .cca-hx-section .cca-tl-interactive-card.duo .cca-tl-img-main {
+    max-height: clamp(58px, 10.5vh, 88px);
+  }
+
+  .cca-hx-section .cca-separador-item {
+    max-width: 68px;
+  }
+
+  .cca-hx-section .cca-separador-frame img {
+    max-height: clamp(58px, 10vh, 86px);
+  }
+}
+
+/* Reduced motion: show everything immediately */
+@media (prefers-reduced-motion: reduce) {
+  .cca-hx-stem,
+  .cca-hx-dot,
+  .cca-hx-reveal-inner,
+  .cca-hx-media-box,
+  .cca-hx-rail-fill,
+  .cca-hx-section .blur-word {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cca-hx-reveal-inner,
+  .cca-hx-media-box,
+  .cca-hx-section .blur-word {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .cca-hx-milestone[data-status="current"] .cca-hx-dot,
+  .cca-hx-milestone.is-active .cca-hx-content::after {
+    animation: none !important;
+  }
+
+  .cca-hx-milestone::before {
+    transform: none !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CC&A LUXURY HERO CAROUSEL (Hoteles Único-inspired transition)
+   Full-bleed widescreen hero with layered curtain slices,
+   concentric frame pulse, Ken Burns zoom & gold pill CTAs
+   ══════════════════════════════════════════════════════════════ */
+.cca-hero-section {
+  position: relative;
+  width: 100%;
+  background: #141416;
+  padding-top: 76px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.cca-hero-carousel {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 78vh, 760px);
+  overflow: hidden;
+  background: #141416;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.cca-hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cca-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+}
+
+.cca-hero-slide.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+  transform: scale(0.985);
+  transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cca-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.cca-hero-slide.is-entering {
+  opacity: 0;
+  animation: ccaHeroIncomingReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ccaHeroIncomingReveal {
+  0% { opacity: 0; }
+  48% { opacity: 0.12; }
+  100% { opacity: 1; }
+}
+
+.cca-hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transform: scale(1.06);
+  transform-origin: center center;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cca-hero-slide.is-active img {
+  animation: ccaHeroKenBurns 7.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ccaHeroKenBurns {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1.0); }
+}
+
+/* Layered dark editorial gradient so white & gold copy always reads effortlessly */
+.cca-hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 60%, rgba(16, 16, 20, 0.16) 0%, rgba(12, 12, 16, 0.56) 100%),
+    linear-gradient(180deg, rgba(14, 14, 16, 0.4) 0%, rgba(14, 14, 16, 0.16) 38%, rgba(14, 14, 16, 0.72) 100%);
+}
+
+/* Layered architectural curtain slices (real <img> + clip-path = zero distortion) */
+.cca-hero-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.32s ease;
+}
+
+.cca-hero-shutter.is-running {
+  opacity: 1;
+}
+
+.cca-hero-slice {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform-origin: center center;
+  filter: brightness(0.74) contrast(1.05);
+}
+
+.cca-hero-slice img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Concentric dissolving inner architectural frame pulse (subtle, never washes faces) */
+.cca-hero-frame-pulse {
+  position: absolute;
+  inset: 7% 9%;
+  z-index: 7;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.015);
+  opacity: 0;
+  transform: scale(0.9);
+  will-change: transform, opacity;
+}
+
+.cca-hero-frame-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 10% 12%;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.cca-hero-carousel.is-transitioning .cca-hero-frame-pulse {
+  animation: ccaHeroFramePulse 0.98s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ccaHeroFramePulse {
+  0% { opacity: 0; transform: scale(0.9); }
+  35% { opacity: 0.48; transform: scale(1.0); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+/* Dedicated editorial caption stage — always razor-sharp ABOVE shutter curtains */
+.cca-hero-caption-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(12, 12, 16, 0.28) 0%, rgba(12, 12, 16, 0.04) 34%, rgba(12, 12, 16, 0.44) 68%, rgba(12, 12, 16, 0.82) 100%);
+}
+
+.cca-hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(50px, 7.5vh, 84px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 clamp(24px, 6vw, 84px);
+  color: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.cca-hero-caption.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Flanking champagne-gold hairlines around tracked editorial eyebrow */
+.cca-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: Lato, sans-serif;
+  font-size: clamp(9px, 0.85vw, 11px);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: #f0d788;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cca-hero-kicker::before,
+.cca-hero-kicker::after {
+  content: "";
+  display: block;
+  width: clamp(16px, 2.6vw, 34px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 215, 136, 0.85), transparent);
+}
+
+/* Original brand Cinzel restored — refined weight 400, airy luxury tracking, zero italics */
+.cca-hero-title {
+  font-family: Cinzel, serif;
+  font-size: clamp(22px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 1.16;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+}
+
+.cca-hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.cca-hero-line > span {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.cca-hero-title em {
+  font-style: normal;
+  font-weight: 400;
+  color: #f0d788;
+  letter-spacing: 0.1em;
+}
+
+.cca-hero-sub {
+  font-family: Lato, sans-serif;
+  font-weight: 300;
+  font-size: clamp(11.5px, 1.1vw, 14.5px);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.09em;
+  max-width: 48ch;
+  margin: 0 auto 20px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Executive hairline divider draw-in under hero title */
+.cca-hero-sub::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 215, 136, 0.85), transparent);
+  margin: 0 auto 10px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.44s;
+}
+
+.cca-hero-caption.is-active .cca-hero-sub::before {
+  transform: scaleX(1);
+}
+
+.cca-hero-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Choreographed staggered entrance when each caption becomes active */
+.cca-hero-caption.is-active .cca-hero-kicker {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.18s;
+}
+
+.cca-hero-caption.is-active .cca-hero-line:nth-child(1) > span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.26s;
+}
+
+.cca-hero-caption.is-active .cca-hero-line:nth-child(2) > span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.38s;
+}
+
+.cca-hero-caption.is-active .cca-hero-sub {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+.cca-hero-caption.is-active .cca-hero-actions {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.6s;
+}
+
+.cca-hero-btn-primary,
+.cca-hero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 146px;
+  padding: 9px 22px;
+  border-radius: 9999px;
+  font-family: Lato, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none !important;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cca-hero-btn-primary {
+  background: linear-gradient(135deg, #e5c670 0%, #c9a137 100%);
+  color: #19191b !important;
+  border: 1px solid #f0d788;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cca-hero-btn-primary:hover,
+.cca-hero-btn-primary:focus-visible {
+  background: linear-gradient(135deg, #f3dc8f 0%, #d4af37 100%);
+  color: #111111 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(212, 175, 55, 0.42);
+  outline: none;
+}
+
+.cca-hero-btn-outline {
+  background: rgba(18, 18, 22, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff !important;
+  border: 1px solid rgba(243, 220, 143, 0.85);
+}
+
+.cca-hero-btn-outline:hover,
+.cca-hero-btn-outline:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fde047;
+  color: #fff8dc !important;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Minimal chevron arrows (Hoteles Único style) */
+.cca-hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.cca-hero-arrow.is-prev { left: clamp(8px, 2.2vw, 34px); }
+.cca-hero-arrow.is-next { right: clamp(8px, 2.2vw, 34px); }
+
+.cca-hero-arrow:hover,
+.cca-hero-arrow:focus-visible {
+  color: #f3dc8f;
+  transform: translateY(-50%) scale(1.16);
+  outline: none;
+}
+
+/* Minimal hairline pagination indicators with subtle gold sweep */
+.cca-hero-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cca-hero-dot {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  padding: 0;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.32);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+/* Generous invisible tap target without bulky visual dot */
+.cca-hero-dot::before {
+  content: "";
+  position: absolute;
+  inset: -10px -2px;
+}
+
+.cca-hero-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #e5c670 0%, #f7e4a6 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.cca-hero-dot.is-active {
+  width: 40px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.cca-hero-dot.is-active::after {
+  animation: ccaHeroProgressFill 6.2s linear forwards;
+}
+
+@keyframes ccaHeroProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.cca-hero-carousel:hover .cca-hero-dot.is-active::after {
+  animation-play-state: paused;
+}
+
+.cca-hero-dot:focus-visible {
+  outline: 1px solid #f3dc8f;
+  outline-offset: 4px;
+}
+
+.cca-hero-slide img.cca-hero-backdrop {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(22px) brightness(0.45) saturate(1.1);
+  transform: scale(1.06);
+  display: none;
+  z-index: 0;
+  animation: none !important;
+}
+
+.cca-hero-slide.is-contain-mobile img.cca-hero-fg {
+  z-index: 1;
+}
+
+.cca-hero-slide.is-contain-mobile.is-active img.cca-hero-fg {
+  animation: ccaHeroKenBurnsSoft 7.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ccaHeroKenBurnsSoft {
+  0% { transform: scale(1.03); }
+  100% { transform: scale(1.0); }
+}
+
+@media (max-width: 767px) {
+  .cca-hero-slide.is-contain-mobile img.cca-hero-backdrop {
+    display: block;
+  }
+
+  .cca-hero-slide.is-contain-mobile img.cca-hero-fg {
+    object-fit: contain !important;
+    object-position: center 22% !important;
+    padding: 0 12px 132px;
+    box-sizing: border-box;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cca-hero-section {
+    padding-top: 66px;
+  }
+
+  .cca-hero-carousel {
+    height: clamp(410px, 62svh, 520px);
+  }
+
+  .cca-hero-caption-stage {
+    background:
+      linear-gradient(180deg, rgba(12, 12, 16, 0.30) 0%, rgba(12, 12, 16, 0.08) 32%, rgba(12, 12, 16, 0.56) 66%, rgba(12, 12, 16, 0.88) 100%);
+  }
+
+  .cca-hero-caption {
+    bottom: 42px;
+    padding: 0 28px;
+  }
+
+  .cca-hero-title {
+    font-size: clamp(18px, 5vw, 24px);
+    letter-spacing: 0.07em;
+    line-height: 1.24;
+    margin-bottom: 10px;
+  }
+
+  .cca-hero-sub {
+    margin-bottom: 16px;
+  }
+
+  .cca-hero-btn-primary,
+  .cca-hero-btn-outline {
+    min-width: 118px;
+    padding: 8px 16px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .cca-hero-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    opacity: 0.72;
+  }
+
+  .cca-hero-arrow.is-prev { left: 6px; }
+  .cca-hero-arrow.is-next { right: 6px; }
+
+  .cca-hero-dots {
+    bottom: 16px;
+    gap: 6px;
+  }
+
+  .cca-hero-dot {
+    width: 18px;
+  }
+
+  .cca-hero-dot.is-active {
+    width: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cca-hero-slide,
+  .cca-hero-slide img,
+  .cca-hero-caption,
+  .cca-hero-kicker,
+  .cca-hero-sub,
+  .cca-hero-line > span,
+  .cca-hero-actions,
+  .cca-hero-frame-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cca-hero-caption.is-active .cca-hero-kicker,
+  .cca-hero-caption.is-active .cca-hero-sub,
+  .cca-hero-caption.is-active .cca-hero-line > span,
+  .cca-hero-caption.is-active .cca-hero-actions {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cca-hero-shutter,
+  .cca-hero-frame-pulse {
+    display: none !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CC&A EXECUTIVE 3D ORBITAL AFFILIATIONS GALLERY
+   Single-tone pure #FFFFFF architectural showcase — 5 unique
+   opaque porcelain plaques (zero transparency/overlap), smooth
+   3D elliptical orbit, mix-blend logo purity & direct links into
+   afiliaciones.html
+   ══════════════════════════════════════════════════════════════ */
+.cca-aff3d-section {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  background: #ffffff;
+  border-top: 1px solid rgba(201, 161, 55, 0.28);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  overflow: hidden;
+  padding: clamp(64px, 7.5vw, 96px) 0 clamp(58px, 6.5vw, 84px);
+  outline: none;
+}
+
+.cca-aff3d-shell {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 48px);
+}
+
+/* Editorial header cleanly ABOVE the orbital stage (zero overlap) */
+.cca-aff3d-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto clamp(26px, 3.2vw, 40px);
+}
+
+.cca-aff3d-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: Lato, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  color: #a67c10;
+  margin-bottom: 12px;
+}
+
+.cca-aff3d-kicker::before,
+.cca-aff3d-kicker::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a137, transparent);
+}
+
+.cca-aff3d-title {
+  font-family: Cinzel, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #1f1f22;
+  margin: 0 0 12px;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.cca-aff3d-sub {
+  font-family: Lato, sans-serif;
+  font-weight: 300;
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  color: #5c5c62;
+  margin: 0 auto;
+  max-width: 46ch;
+  line-height: 1.6;
+}
+
+/* Wide architectural orbital stage on seamless pure #FFFFFF */
+.cca-aff3d-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 34vw, 356px);
+  touch-action: pan-y;
+  cursor: grab;
+  margin: 0 auto;
+}
+
+.cca-aff3d-stage:active {
+  cursor: grabbing;
+}
+
+.cca-aff3d-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cca-aff3d-world {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  perspective: 1280px;
+  perspective-origin: 50% 48%;
+}
+
+/* Solid opaque porcelain plaque — zero translucency, zero nested boxes */
+.cca-aff3d-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(190px, 20vw, 248px);
+  padding: 20px 22px 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e7e4dc;
+  box-shadow:
+    0 12px 28px -18px rgba(20, 20, 24, 0.22),
+    0 2px 6px rgba(20, 20, 24, 0.04);
+  text-decoration: none !important;
+  color: #1f1f22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  will-change: transform;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cca-aff3d-card.is-front {
+  border-color: rgba(201, 161, 55, 0.62);
+  box-shadow:
+    0 28px 58px -22px rgba(20, 20, 24, 0.20),
+    0 6px 16px -6px rgba(201, 161, 55, 0.14);
+}
+
+.cca-aff3d-card.is-hovered,
+.cca-aff3d-card:focus-visible {
+  border-color: #c9a137;
+  box-shadow:
+    0 32px 64px -20px rgba(20, 20, 24, 0.24),
+    0 0 0 1px rgba(201, 161, 55, 0.35);
+  outline: none;
+}
+
+/* Seamless white emblem well — mix-blend-mode erases white/off-white PNG boxes */
+.cca-aff3d-img-wrap {
+  width: 100%;
+  height: clamp(86px, 9.5vw, 114px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.cca-aff3d-img-wrap img {
+  max-width: 88%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+/* Optical cleanup for cila.png (soft warm-gray backing) and bna.png (1px dark edge) */
+.cca-aff3d-img-wrap img.is-cila {
+  filter: brightness(1.06) contrast(1.08);
+  max-width: 94%;
+}
+
+.cca-aff3d-img-wrap img.is-bna {
+  clip-path: inset(2% 1.5% 1.2% 1.5%);
+  max-width: 96%;
+}
+
+.cca-aff3d-img-wrap img.is-ampi,
+.cca-aff3d-img-wrap img.is-asive,
+.cca-aff3d-img-wrap img.is-omca {
+  max-height: 96%;
+}
+
+.cca-aff3d-img-wrap img.is-honoris {
+  max-width: 96%;
+  max-height: 76px;
+}
+
+.cca-aff3d-img-wrap img.is-unicef {
+  max-width: 94%;
+  max-height: 68px;
+}
+
+/* Quiet architectural footer strip inside each plaque */
+.cca-aff3d-card-foot {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #f0ede6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cca-aff3d-card-label {
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #29292b;
+  text-transform: uppercase;
+}
+
+.cca-aff3d-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: Lato, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9e7818;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cca-aff3d-card.is-front .cca-aff3d-card-link,
+.cca-aff3d-card.is-hovered .cca-aff3d-card-link,
+.cca-aff3d-card:focus-visible .cca-aff3d-card-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Executive footer bar: active index + selector rail + primary CTA */
+.cca-aff3d-footer {
+  margin-top: clamp(18px, 2.6vw, 30px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(24, 24, 27, 0.08);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.cca-aff3d-active-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cca-aff3d-index {
+  font-family: Cinzel, serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #a67c10;
+  white-space: nowrap;
+}
+
+.cca-aff3d-active-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cca-aff3d-active-name {
+  font-family: Cinzel, serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1f1f22;
+  line-height: 1.2;
+}
+
+.cca-aff3d-active-role {
+  font-family: Lato, sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: #66666b;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cca-aff3d-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cca-aff3d-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #dedad0;
+  background: #ffffff;
+  color: #292929;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 11px;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.cca-aff3d-nav:hover,
+.cca-aff3d-nav:focus-visible {
+  background: #232326;
+  border-color: #232326;
+  color: #f3dc8f;
+  outline: none;
+}
+
+.cca-aff3d-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cca-aff3d-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: Lato, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c8c91;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.cca-aff3d-tab::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 1px;
+  height: 1.5px;
+  background: #c9a137;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cca-aff3d-tab:hover,
+.cca-aff3d-tab:focus-visible {
+  color: #1f1f22;
+  outline: none;
+}
+
+.cca-aff3d-tab.is-active {
+  color: #1f1f22;
+}
+
+.cca-aff3d-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.cca-aff3d-cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background: #232326;
+  border: 1px solid #232326;
+  color: #f3dc8f !important;
+  font-family: Lato, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cca-aff3d-cta:hover,
+.cca-aff3d-cta:focus-visible {
+  background: #141416;
+  border-color: #c9a137;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Reduced-motion clean horizontal 5-column gallery */
+.cca-aff3d-section.is-static .cca-aff3d-stage {
+  height: auto;
+  cursor: default;
+}
+
+.cca-aff3d-section.is-static .cca-aff3d-orbit-svg,
+.cca-aff3d-section.is-static .cca-aff3d-controls,
+.cca-aff3d-section.is-static .cca-aff3d-active-meta {
+  display: none;
+}
+
+.cca-aff3d-section.is-static .cca-aff3d-world {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+}
+
+.cca-aff3d-card.is-static-card {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  transform: none !important;
+  gap: 12px;
+}
+
+.cca-aff3d-section.is-static .cca-aff3d-footer {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .cca-aff3d-footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .cca-aff3d-active-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cca-aff3d-active-role {
+    white-space: normal;
+  }
+
+  .cca-aff3d-cta {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .cca-aff3d-section {
+    padding: 52px 0 48px;
+  }
+
+  .cca-aff3d-stage {
+    height: 232px;
+  }
+
+  .cca-aff3d-world {
+    perspective: 920px;
+  }
+
+  .cca-aff3d-card {
+    width: clamp(148px, 42vw, 176px);
+    padding: 14px 14px 11px;
+    border-radius: 8px;
+  }
+
+  .cca-aff3d-img-wrap {
+    height: 68px;
+  }
+
+  .cca-aff3d-card-foot {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .cca-aff3d-card-label {
+    font-size: 9.5px;
+  }
+
+  .cca-aff3d-card-link {
+    font-size: 8.5px;
+  }
+
+  .cca-aff3d-tabs {
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cca-aff3d-tab {
+    padding: 5px 7px;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+  }
+}
